@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#120B02">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Swahili Bible by Luther Nko">
+<meta name="description" content="Biblia ya Kiswahili yenye maelezo ya Amplified style — by Luther Nko">
+<title>Swahili Amplified Study Bible — by Luther Nko</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dim: #8B6914;
+    --parchment: #F5EDD8;
+    --parchment-dark: #EDE0C4;
+    --ink: #1A1208;
+    --ink-mid: #3D2B0A;
+    --ink-soft: #6B4E1A;
+    --red-letter: #8B1A1A;
+    --amplified: #1A4A3A;
+    --amplified-bg: rgba(26,74,58,0.09);
+    --hl-yellow: rgba(255,220,50,0.38);
+    --hl-blue: rgba(50,130,220,0.22);
+    --hl-pink: rgba(220,60,100,0.22);
+    --shadow: rgba(26,18,8,0.22);
+    --nav-bg: #120B02;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* TEXTURE */
+  body::after {
+    content:'';
+    position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:999;
+  }
+
+  /* HEADER */
+  .app-header {
+    background: var(--nav-bg);
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 2px solid var(--gold-dim);
+    box-shadow: 0 3px 16px rgba(0,0,0,0.5);
+    flex-shrink: 0;
+    z-index: 50;
+  }
+  .author-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: var(--gold-dim);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-family: 'Amiri', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--parchment);
+    transition: border-color 0.2s;
+  }
+  .author-avatar:hover { border-color: var(--gold-light); }
+  .header-cross { color: var(--gold); font-size: 1.4rem; }
+  .header-titles { flex:1; }
+  .header-titles h1 {
+    font-family: 'Amiri', serif;
+    font-size: 1.05rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .header-titles small {
+    font-size: 0.62rem;
+    color: var(--gold-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-style: italic;
+  }
+  .by-author {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    font-family: 'Crimson Pro', serif;
+    margin-top: 3px;
+    font-style: italic;
+    color: white;
+    position: relative;
+    display: inline-block;
+    text-shadow:
+      0 0 6px rgba(255,255,255,0.9),
+      0 0 12px rgba(255,255,255,0.7),
+      0 0 20px rgba(255,255,255,0.5),
+      0 0 30px rgba(201,168,76,0.4);
+    animation: smokeGlow 3s ease-in-out infinite alternate;
+  }
+  @keyframes smokeGlow {
+    0%   { text-shadow: 0 0 6px rgba(255,255,255,0.9), 0 0 14px rgba(255,255,255,0.7), 0 0 22px rgba(255,255,255,0.5), 0 0 35px rgba(201,168,76,0.3); opacity: 1; letter-spacing: 0.16em; }
+    50%  { text-shadow: 0 0 10px rgba(255,255,255,1), 0 0 20px rgba(255,255,255,0.8), 0 0 35px rgba(255,255,255,0.6), 0 0 50px rgba(201,168,76,0.5); opacity: 0.85; letter-spacing: 0.22em; }
+    100% { text-shadow: 0 0 4px rgba(255,255,255,0.6), 0 0 10px rgba(255,255,255,0.4), 0 0 18px rgba(255,255,255,0.3), 0 0 28px rgba(201,168,76,0.2); opacity: 0.95; letter-spacing: 0.18em; }
+  }
+  .by-author::before {
+    content: '';
+    position: absolute;
+    top: -8px; left: 50%;
+    transform: translateX(-50%);
+    width: 2px; height: 12px;
+    background: linear-gradient(to top, rgba(255,255,255,0.6), transparent);
+    border-radius: 50%;
+    animation: smokeRise 2s ease-in infinite;
+    filter: blur(1px);
+  }
+  .by-author::after {
+    content: '';
+    position: absolute;
+    top: -10px; left: 40%;
+    width: 2px; height: 10px;
+    background: linear-gradient(to top, rgba(255,255,255,0.4), transparent);
+    border-radius: 50%;
+    animation: smokeRise 2.5s ease-in infinite 0.8s;
+    filter: blur(1.5px);
+  }
+  @keyframes smokeRise {
+    0%   { transform: translateX(-50%) translateY(0) scaleX(1); opacity: 0.7; }
+    50%  { transform: translateX(-50%) translateY(-8px) scaleX(2); opacity: 0.4; }
+    100% { transform: translateX(-50%) translateY(-16px) scaleX(3); opacity: 0; }
+  }
+  .by-author-wrap {
+    position: relative;
+    display: inline-block;
+  }
+  .btn-icon {
+    background: none;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    width: 34px; height: 34px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    display:flex; align-items:center; justify-content:center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .btn-icon:hover, .btn-icon.active { background: var(--gold-dim); }
+
+  /* NAV */
+  .nav-tabs {
+    display: flex;
+    background: var(--nav-bg);
+    border-bottom: 2px solid var(--gold-dim);
+    flex-shrink: 0;
+    z-index: 49;
+  }
+  .nav-tab {
+    flex:1; padding: 9px 4px;
+    background:none; border:none;
+    color: #5A4020;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.7rem;
+    cursor: pointer;
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    letter-spacing:0.06em; text-transform:uppercase;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+  }
+  .nav-tab .ti { font-size: 1rem; }
+  .nav-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* SCROLL AREA */
+  .scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* VIEWS */
+  .view { display:none; animation: fadeIn 0.25s ease; }
+  .view.active { display:block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+
+  /* TESTAMENT TABS */
+  .testament-row {
+    display:flex; margin:14px 14px 0;
+    border:1.5px solid var(--gold-dim);
+    border-radius:8px; overflow:hidden;
+  }
+  .t-btn {
+    flex:1; padding:9px;
+    background:transparent; border:none;
+    font-family:'Amiri',serif; font-size:0.95rem;
+    color:var(--ink-soft); cursor:pointer; transition:all 0.2s;
+  }
+  .t-btn.active { background:var(--ink); color:var(--gold); }
+
+  /* BOOKS */
+  .section-label {
+    padding:12px 14px 5px;
+    font-size:0.68rem; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--gold-dim);
+    font-weight:600;
+  }
+  .books-grid {
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:7px; padding:6px 14px 14px;
+  }
+  .book-card {
+    background:linear-gradient(135deg,var(--parchment),var(--parchment-dark));
+    border:1px solid rgba(201,168,76,0.28);
+    border-radius:8px; padding:11px 6px;
+    cursor:pointer; text-align:center;
+    transition:all 0.18s;
+    box-shadow:0 2px 5px var(--shadow);
+  }
+  .book-card:active {
+    background:var(--ink); border-color:var(--gold);
+    transform:scale(0.97);
+  }
+  .book-abbr {
+    font-family:'Amiri',serif; font-size:1.05rem;
+    font-weight:700; color:var(--gold-dim); display:block;
+  }
+  .book-name { font-size:0.68rem; color:var(--ink-soft); margin-top:2px; line-height:1.2; }
+
+  /* CHAPTERS */
+  .sub-header {
+    display:flex; align-items:center; gap:10px;
+    padding:12px 14px;
+    background:var(--parchment-dark);
+    border-bottom:1px solid rgba(201,168,76,0.22);
+    position:sticky; top:0; z-index:10;
+  }
+  .btn-back {
+    background:none; border:1px solid var(--gold-dim);
+    color:var(--gold-dim); padding:5px 11px;
+    border-radius:6px; font-family:'Crimson Pro',serif;
+    cursor:pointer; font-size:0.85rem;
+  }
+  .btn-back:hover { border-color:var(--gold); color:var(--gold); }
+  .sub-title { font-family:'Amiri',serif; font-size:1.05rem; color:var(--ink); }
+
+  .chapters-grid {
+    display:grid; grid-template-columns:repeat(5,1fr);
+    gap:7px; padding:14px;
+  }
+  .ch-btn {
+    aspect-ratio:1; display:flex; align-items:center; justify-content:center;
+    background:var(--parchment-dark);
+    border:1.5px solid rgba(201,168,76,0.22);
+    border-radius:8px;
+    font-family:'Amiri',serif; font-size:1.05rem;
+    color:var(--ink-mid); cursor:pointer; transition:all 0.18s;
+  }
+  .ch-btn:active { background:var(--ink); color:var(--gold); border-color:var(--gold); }
+
+  /* READER */
+  .reader-header {
+    padding:13px 14px 9px;
+    background:var(--parchment-dark);
+    border-bottom:1px solid rgba(201,168,76,0.28);
+    display:flex; justify-content:space-between; align-items:flex-start;
+    position:sticky; top:0; z-index:10;
+  }
+  .reader-loc { font-family:'Amiri',serif; font-size:1.2rem; color:var(--ink); }
+  .reader-loc small {
+    display:block; font-size:0.65rem;
+    letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--ink-soft); font-family:'Crimson Pro',serif; margin-top:1px;
+  }
+  .reader-nav-btns { display:flex; gap:5px; }
+  .btn-nav {
+    background:var(--ink); border:1px solid var(--gold-dim);
+    color:var(--gold); width:30px; height:30px;
+    border-radius:6px; cursor:pointer; font-size:1rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* TOOLBAR */
+  .toolbar {
+    display:flex; gap:6px; align-items:center;
+    padding:8px 14px;
+    background:var(--parchment-dark);
+    border-bottom:1px solid rgba(201,168,76,0.18);
+    flex-wrap:wrap;
+  }
+  .tlabel { font-size:0.68rem; letter-spacing:0.1em; color:var(--gold-dim); text-transform:uppercase; }
+  .font-btn {
+    padding:3px 9px; background:none;
+    border:1px solid var(--gold-dim); border-radius:5px;
+    color:var(--ink-soft); font-family:'Crimson Pro',serif;
+    cursor:pointer; transition:all 0.15s; font-size:0.85rem;
+  }
+  .font-btn.active, .font-btn:hover { background:var(--gold-dim); color:var(--parchment); }
+  .amp-toggle {
+    margin-left:auto; padding:3px 11px;
+    background:none; border:1px solid var(--amplified);
+    border-radius:5px; color:var(--amplified);
+    cursor:pointer; font-family:'Crimson Pro',serif; font-size:0.78rem;
+    transition:all 0.15s;
+  }
+  .amp-toggle.on { background:var(--amplified); color:#fff; }
+
+  /* VERSES */
+  .ch-heading {
+    text-align:center; padding:18px 14px 10px;
+  }
+  .ch-heading h2 {
+    font-family:'Amiri',serif; font-size:1.5rem; color:var(--ink);
+  }
+  .ch-heading h2::before, .ch-heading h2::after { content:'✦'; color:var(--gold); font-size:0.75rem; margin:0 8px; vertical-align:middle; }
+  .ornament { display:flex; align-items:center; gap:8px; justify-content:center; margin-top:5px; }
+  .orn-line { flex:1; height:1px; background:linear-gradient(to right,transparent,var(--gold-dim),transparent); max-width:70px; }
+
+  .verses-wrap { padding:4px 0 24px; }
+  .verse-row {
+    padding:7px 14px;
+    border-bottom:1px solid rgba(201,168,76,0.07);
+    cursor:pointer; transition:background 0.15s;
+    position:relative;
+  }
+  .verse-row:hover { background:rgba(201,168,76,0.05); }
+  .verse-row.hl-yellow { background:var(--hl-yellow) !important; }
+  .verse-row.hl-blue   { background:var(--hl-blue) !important; }
+  .verse-row.hl-pink   { background:var(--hl-pink) !important; }
+  .verse-row.bookmarked::after {
+    content:'🔖'; position:absolute; right:10px; top:6px; font-size:0.75rem;
+  }
+
+  .vnum {
+    font-size:0.68rem; font-weight:700; color:var(--gold-dim);
+    vertical-align:super; margin-right:4px;
+  }
+  .vtext { font-size:1.02rem; line-height:1.88; color:var(--ink); }
+  .vtext.rl { color:var(--red-letter); }
+
+  /* AMPLIFIED inline */
+  .amp {
+    color:var(--amplified); font-style:italic;
+    font-size:0.93em;
+    background:var(--amplified-bg);
+    padding:0 2px; border-radius:2px;
+  }
+  .hide-amp .amp { display:none; }
+
+  /* AMPLIFIED BLOCK (AI generated) */
+  .amp-block {
+    margin:6px 0 2px;
+    padding:8px 12px;
+    background:var(--amplified-bg);
+    border-left:3px solid var(--amplified);
+    border-radius:0 6px 6px 0;
+    font-size:0.88rem;
+    color:var(--amplified);
+    font-style:italic;
+    line-height:1.7;
+    display:none;
+  }
+  .amp-block.loading::after { content:' ⏳'; }
+  .amp-block.visible { display:block; }
+
+  /* VERSE ACTIONS */
+  .v-actions {
+    display:none; flex-wrap:wrap; gap:5px;
+    margin-top:7px; padding-top:7px;
+    border-top:1px dashed rgba(201,168,76,0.28);
+  }
+  .verse-row.selected .v-actions { display:flex; }
+  .act-btn {
+    padding:3px 9px; border-radius:16px;
+    border:1px solid var(--gold-dim);
+    background:transparent; color:var(--ink-soft);
+    font-size:0.73rem; font-family:'Crimson Pro',serif;
+    cursor:pointer; transition:all 0.15s;
+  }
+  .act-btn:hover { background:var(--gold-dim); color:var(--parchment); }
+  .act-btn.amp-btn { border-color:var(--amplified); color:var(--amplified); }
+  .act-btn.amp-btn:hover { background:var(--amplified); color:#fff; }
+
+  /* LOADING */
+  .loading-state {
+    text-align:center; padding:50px 20px;
+    font-family:'Amiri',serif; font-size:1.1rem; color:var(--ink-soft);
+  }
+  .spinner {
+    width:36px; height:36px;
+    border:3px solid var(--parchment-dark);
+    border-top-color:var(--gold);
+    border-radius:50%;
+    animation:spin 0.8s linear infinite;
+    margin:0 auto 14px;
+  }
+  @keyframes spin { to{transform:rotate(360deg)} }
+
+  /* EMPTY / ERROR */
+  .empty-state {
+    text-align:center; padding:55px 20px;
+    color:var(--ink-soft); font-family:'Amiri',serif; font-size:1rem;
+  }
+  .empty-state .ei { font-size:2.6rem; display:block; margin-bottom:10px; }
+
+  /* SEARCH */
+  .search-bar {
+    padding:12px 14px; background:var(--parchment-dark);
+    border-bottom:1px solid rgba(201,168,76,0.2);
+    display:flex; gap:7px;
+    position:sticky; top:0; z-index:10;
+  }
+  .search-input {
+    flex:1; padding:9px 12px;
+    border:1.5px solid var(--gold-dim);
+    border-radius:7px; background:var(--parchment);
+    font-family:'Crimson Pro',serif; font-size:1rem;
+    color:var(--ink); outline:none;
+  }
+  .search-input:focus { border-color:var(--gold); }
+  .btn-search {
+    padding:9px 16px; background:var(--gold-dim);
+    border:none; border-radius:7px;
+    color:var(--parchment); font-family:'Crimson Pro',serif;
+    font-size:0.9rem; cursor:pointer; font-weight:600;
+  }
+  .btn-search:hover { background:var(--gold); color:var(--ink); }
+  .s-result {
+    padding:12px 14px;
+    border-bottom:1px solid rgba(201,168,76,0.1);
+    cursor:pointer; transition:background 0.15s;
+  }
+  .s-result:hover { background:rgba(201,168,76,0.07); }
+  .s-ref { font-family:'Amiri',serif; color:var(--gold-dim); font-size:0.88rem; margin-bottom:3px; }
+  .s-text { font-size:0.92rem; color:var(--ink-mid); line-height:1.6; }
+  .s-text mark { background:var(--hl-yellow); color:var(--ink); border-radius:2px; padding:0 1px; }
+
+  /* BOOKMARKS */
+  .bm-item {
+    padding:13px 14px;
+    border-bottom:1px solid rgba(201,168,76,0.12);
+    cursor:pointer; transition:background 0.15s;
+  }
+  .bm-item:hover { background:rgba(201,168,76,0.07); }
+  .bm-ref { font-family:'Amiri',serif; color:var(--gold-dim); font-size:0.9rem; margin-bottom:3px; }
+  .bm-text { font-size:0.88rem; color:var(--ink-mid); line-height:1.55;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+  /* FONT SIZES */
+  .fs-sm .vtext { font-size:0.88rem; }
+  .fs-md .vtext { font-size:1.02rem; }
+  .fs-lg .vtext { font-size:1.18rem; line-height:2; }
+  .fs-xl .vtext { font-size:1.36rem; line-height:2.1; }
+
+  /* TOAST */
+  .toast {
+    position:fixed; bottom:70px; left:50%;
+    transform:translateX(-50%) translateY(14px);
+    background:var(--ink); color:var(--gold);
+    padding:7px 18px; border-radius:18px;
+    font-family:'Crimson Pro',serif; font-size:0.88rem;
+    border:1px solid var(--gold-dim);
+    opacity:0; transition:all 0.28s; z-index:1000;
+    white-space:nowrap; pointer-events:none;
+  }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+  /* SPLASH SCREEN */
+  #splashScreen {
+    position: fixed;
+    inset: 0;
+    background: var(--nav-bg);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: splashFadeOut 0.6s ease 3.2s forwards;
+  }
+  @keyframes splashFadeOut { to { opacity:0; pointer-events:none; visibility:hidden; } }
+  .splash-cross { font-size:3rem; color:var(--gold); animation:splashDrop 0.7s ease 0.2s both; margin-bottom:16px; }
+  @keyframes splashDrop { from{opacity:0;transform:translateY(-30px) scale(0.7)} to{opacity:1;transform:translateY(0) scale(1)} }
+  .splash-title { font-family:"Amiri",serif; font-size:1.55rem; color:var(--gold); text-align:center; line-height:1.3; padding:0 30px; animation:splashRise 0.8s ease 0.6s both; }
+  .splash-subtitle { font-family:"Crimson Pro",serif; font-size:0.75rem; color:var(--gold-dim); letter-spacing:0.18em; text-transform:uppercase; margin-top:7px; animation:splashRise 0.8s ease 0.9s both; }
+  @keyframes splashRise { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .splash-divider { display:flex; align-items:center; gap:10px; margin:20px 0; animation:splashRise 0.8s ease 1.1s both; }
+  .splash-line { width:55px; height:1px; background:linear-gradient(to right,transparent,var(--gold-dim)); }
+  .splash-line.r { background:linear-gradient(to left,transparent,var(--gold-dim)); }
+  .splash-star { color:var(--gold); font-size:0.85rem; }
+  .splash-photo { width:72px; height:72px; border-radius:50%; border:2.5px solid var(--gold); background:var(--gold-dim); overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:12px; animation:splashDrop 0.8s ease 1.0s both; font-family:"Amiri",serif; font-size:1.4rem; color:var(--parchment); font-weight:700; }
+  .splash-photo img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+  .splash-author {
+    font-family:"Amiri",serif;
+    font-size:1.2rem;
+    color: white;
+    text-align:center;
+    animation:splashRise 0.8s ease 1.3s both;
+    text-shadow:
+      0 0 8px rgba(255,255,255,1),
+      0 0 18px rgba(255,255,255,0.8),
+      0 0 30px rgba(255,255,255,0.6),
+      0 0 50px rgba(201,168,76,0.5);
+    animation: splashRise 0.8s ease 1.3s both, smokeGlow 3s ease-in-out 2s infinite alternate;
+  }
+  .splash-author small { display:block; font-family:"Crimson Pro",serif; font-size:0.68rem; color:var(--gold-dim); letter-spacing:0.1em; margin-top:3px; font-style:italic; }
+  .splash-loader { margin-top:38px; display:flex; gap:7px; animation:splashRise 0.5s ease 1.8s both; }
+  .splash-dot { width:7px; height:7px; border-radius:50%; background:var(--gold-dim); animation:dotPulse 1.2s ease infinite; }
+  .splash-dot:nth-child(2) { animation-delay:0.2s; }
+  .splash-dot:nth-child(3) { animation-delay:0.4s; }
+  @keyframes dotPulse { 0%,100%{background:var(--gold-dim);transform:scale(1)} 50%{background:var(--gold);transform:scale(1.4)} }
+
+  /* OFFLINE BADGE */
+  .offline-badge {
+    display:none; padding:6px 14px;
+    background:#5C1A1A; color:#FFAAAA;
+    font-size:0.78rem; text-align:center;
+    font-family:'Crimson Pro',serif;
+  }
+  .offline-badge.visible { display:block; }
+
+  ::-webkit-scrollbar { width:3px; }
+  ::-webkit-scrollbar-track { background:var(--parchment-dark); }
+  ::-webkit-scrollbar-thumb { background:var(--gold-dim); border-radius:3px; }
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splashScreen">
+  <div class="splash-cross">✝</div>
+  <div class="splash-title">Swahili Amplified<br>Study Bible</div>
+  <div class="splash-subtitle">Neno la Mungu — Maelezo ya Kina</div>
+  <div class="splash-divider">
+    <div class="splash-line"></div>
+    <span class="splash-star">✦</span>
+    <div class="splash-line r"></div>
+  </div>
+  <div class="splash-photo" id="splashPhoto"><span id="splashInitials">LN</span></div>
+  <div class="splash-author">Luther Nko<small>Mwandishi &amp; Mchungaji</small></div>
+  <div class="splash-loader">
+    <div class="splash-dot"></div>
+    <div class="splash-dot"></div>
+    <div class="splash-dot"></div>
+  </div>
+</div>
+
+<div class="offline-badge" id="offlineBadge">⚠️ Huna mtandao — mistari iliyohifadhiwa inaonekana tu</div>
+
+<header class="app-header">
+  <div class="author-avatar" id="authorAvatar" onclick="document.getElementById('photoInput').click()" title="Gusa kuweka picha yako">
+    <img id="authorPhoto" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%;">
+    <span id="authorInitials">LN</span>
+  </div>
+  <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(this)">
+  <div class="header-titles">
+    <h1>Swahili Amplified Study Bible</h1>
+    <small>Neno la Mungu — Maelezo ya Kina</small>
+    <div class="by-author-wrap">
+    <canvas id="smokeCanvas" width="160" height="40" style="position:absolute;top:-30px;left:50%;transform:translateX(-50%);pointer-events:none;"></canvas>
+    <span class="by-author">✦ by Luther Nko</span>
+  </div>
+  </div>
+  <button class="btn-icon" onclick="switchTab('search')" title="Tafuta">🔍</button>
+</header>
+
+<nav class="nav-tabs">
+  <button class="nav-tab active" id="tab-books" onclick="switchTab('books')"><span class="ti">📚</span>Vitabu</button>
+  <button class="nav-tab" id="tab-reader" onclick="switchTab('reader')"><span class="ti">📖</span>Soma</button>
+  <button class="nav-tab" id="tab-search" onclick="switchTab('search')"><span class="ti">🔍</span>Tafuta</button>
+  <button class="nav-tab" id="tab-bookmarks" onclick="switchTab('bookmarks')"><span class="ti">🔖</span>Alama</button>
+</nav>
+
+<div class="scroll-area" id="scrollArea">
+
+  <!-- ══ BOOKS ══ -->
+  <div class="view active" id="view-books">
+    <div class="testament-row">
+      <button class="t-btn active" id="otBtn" onclick="showTestament('OT')">Agano la Kale</button>
+      <button class="t-btn" id="ntBtn" onclick="showTestament('NT')">Agano Jipya</button>
+    </div>
+    <div id="booksContainer"></div>
+  </div>
+
+  <!-- ══ CHAPTERS ══ -->
+  <div class="view" id="view-chapters">
+    <div class="sub-header">
+      <button class="btn-back" onclick="switchTab('books')">← Rudi</button>
+      <span class="sub-title" id="chapBookTitle"></span>
+    </div>
+    <div class="section-label">Chagua Sura</div>
+    <div class="chapters-grid" id="chaptersGrid"></div>
+  </div>
+
+  <!-- ══ READER ══ -->
+  <div class="view" id="view-reader">
+    <div class="reader-header">
+      <div>
+        <div class="reader-loc" id="readerTitle">—</div>
+        <small id="readerSub">Agano Jipya</small>
+      </div>
+      <div class="reader-nav-btns">
+        <button class="btn-nav" onclick="navigate(-1)">‹</button>
+        <button class="btn-nav" onclick="navigate(1)">›</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <span class="tlabel">Ukubwa:</span>
+      <button class="font-btn" onclick="setFont('sm',this)">S</button>
+      <button class="font-btn active" onclick="setFont('md',this)">M</button>
+      <button class="font-btn" onclick="setFont('lg',this)">L</button>
+      <button class="font-btn" onclick="setFont('xl',this)">XL</button>
+      <button class="amp-toggle on" id="ampToggle" onclick="toggleAmp()">Amp ✓</button>
+    </div>
+    <div id="versesWrap" class="verses-wrap fs-md"></div>
+  </div>
+
+  <!-- ══ SEARCH ══ -->
+  <div class="view" id="view-search">
+    <div class="search-bar">
+      <input class="search-input" id="searchInput" placeholder="Tafuta neno au mstari..." oninput="handleSearch(this.value)">
+      <button class="btn-search" onclick="handleSearch(document.getElementById('searchInput').value)">Tafuta</button>
+    </div>
+    <div id="searchResults">
+      <div class="empty-state"><span class="ei">🔍</span>Andika neno kutafuta katika Biblia nzima</div>
+    </div>
+  </div>
+
+  <!-- ══ BOOKMARKS ══ -->
+  <div class="view" id="view-bookmarks">
+    <div class="section-label" style="padding:14px 14px 10px">Mistari Uliyoweka Alama</div>
+    <div id="bookmarksList"></div>
+  </div>
+
+</div><!-- end scroll-area -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════════
+// BOOKS METADATA — vitabu vyote 66
+// ════════════════════════════════════════════════
+const BOOKS = [
+  // AGANO LA KALE
+  {id:"GEN",sw:"Mwanzo",      abbr:"Mwa",t:"OT",ch:50},
+  {id:"EXO",sw:"Kutoka",      abbr:"Kut",t:"OT",ch:40},
+  {id:"LEV",sw:"Mambo ya Walawi",abbr:"Law",t:"OT",ch:27},
+  {id:"NUM",sw:"Hesabu",      abbr:"Hes",t:"OT",ch:36},
+  {id:"DEU",sw:"Kumbukumbu",  abbr:"Kum",t:"OT",ch:34},
+  {id:"JOS",sw:"Yoshua",      abbr:"Yos",t:"OT",ch:24},
+  {id:"JDG",sw:"Waamuzi",     abbr:"Waa",t:"OT",ch:21},
+  {id:"RUT",sw:"Ruthu",       abbr:"Rut",t:"OT",ch:4},
+  {id:"1SA",sw:"1 Samweli",   abbr:"1Sa",t:"OT",ch:31},
+  {id:"2SA",sw:"2 Samweli",   abbr:"2Sa",t:"OT",ch:24},
+  {id:"1KI",sw:"1 Wafalme",   abbr:"1Fa",t:"OT",ch:22},
+  {id:"2KI",sw:"2 Wafalme",   abbr:"2Fa",t:"OT",ch:25},
+  {id:"1CH",sw:"1 Mambo ya Nyakati",abbr:"1Ny",t:"OT",ch:29},
+  {id:"2CH",sw:"2 Mambo ya Nyakati",abbr:"2Ny",t:"OT",ch:36},
+  {id:"EZR",sw:"Ezra",        abbr:"Ezr",t:"OT",ch:10},
+  {id:"NEH",sw:"Nehemia",     abbr:"Neh",t:"OT",ch:13},
+  {id:"EST",sw:"Esta",        abbr:"Est",t:"OT",ch:10},
+  {id:"JOB",sw:"Ayubu",       abbr:"Ayu",t:"OT",ch:42},
+  {id:"PSA",sw:"Zaburi",      abbr:"Zab",t:"OT",ch:150},
+  {id:"PRO",sw:"Mithali",     abbr:"Mit",t:"OT",ch:31},
+  {id:"ECC",sw:"Mhubiri",     abbr:"Mhu",t:"OT",ch:12},
+  {id:"SNG",sw:"Wimbo Ulio Bora",abbr:"Wim",t:"OT",ch:8},
+  {id:"ISA",sw:"Isaya",       abbr:"Isa",t:"OT",ch:66},
+  {id:"JER",sw:"Yeremia",     abbr:"Yer",t:"OT",ch:52},
+  {id:"LAM",sw:"Maombolezo",  abbr:"Mao",t:"OT",ch:5},
+  {id:"EZK",sw:"Ezekieli",    abbr:"Eze",t:"OT",ch:48},
+  {id:"DAN",sw:"Danieli",     abbr:"Dan",t:"OT",ch:12},
+  {id:"HOS",sw:"Hosea",       abbr:"Hos",t:"OT",ch:14},
+  {id:"JOL",sw:"Yoeli",       abbr:"Yoe",t:"OT",ch:3},
+  {id:"AMO",sw:"Amosi",       abbr:"Amo",t:"OT",ch:9},
+  {id:"OBA",sw:"Obadia",      abbr:"Oba",t:"OT",ch:1},
+  {id:"JON",sw:"Yona",        abbr:"Yon",t:"OT",ch:4},
+  {id:"MIC",sw:"Mika",        abbr:"Mik",t:"OT",ch:7},
+  {id:"NAM",sw:"Nahumu",      abbr:"Nah",t:"OT",ch:3},
+  {id:"HAB",sw:"Habakuki",    abbr:"Hab",t:"OT",ch:3},
+  {id:"ZEP",sw:"Sefania",     abbr:"Sef",t:"OT",ch:3},
+  {id:"HAG",sw:"Hagai",       abbr:"Hag",t:"OT",ch:2},
+  {id:"ZEC",sw:"Zekaria",     abbr:"Zek",t:"OT",ch:14},
+  {id:"MAL",sw:"Malaki",      abbr:"Mal",t:"OT",ch:4},
+  // AGANO JIPYA
+  {id:"MAT",sw:"Mathayo",     abbr:"Mat",t:"NT",ch:28},
+  {id:"MRK",sw:"Marko",       abbr:"Mar",t:"NT",ch:16},
+  {id:"LUK",sw:"Luka",        abbr:"Luk",t:"NT",ch:24},
+  {id:"JHN",sw:"Yohana",      abbr:"Yoh",t:"NT",ch:21},
+  {id:"ACT",sw:"Matendo",     abbr:"Mdo",t:"NT",ch:28},
+  {id:"ROM",sw:"Warumi",      abbr:"Rom",t:"NT",ch:16},
+  {id:"1CO",sw:"1 Wakorintho",abbr:"1Ko",t:"NT",ch:16},
+  {id:"2CO",sw:"2 Wakorintho",abbr:"2Ko",t:"NT",ch:13},
+  {id:"GAL",sw:"Wagalatia",   abbr:"Gal",t:"NT",ch:6},
+  {id:"EPH",sw:"Waefeso",     abbr:"Efe",t:"NT",ch:6},
+  {id:"PHP",sw:"Wafilipi",    abbr:"Fli",t:"NT",ch:4},
+  {id:"COL",sw:"Wakolosai",   abbr:"Kol",t:"NT",ch:4},
+  {id:"1TH",sw:"1 Wathesalonike",abbr:"1Th",t:"NT",ch:5},
+  {id:"2TH",sw:"2 Wathesalonike",abbr:"2Th",t:"NT",ch:3},
+  {id:"1TI",sw:"1 Timotheo",  abbr:"1Ti",t:"NT",ch:6},
+  {id:"2TI",sw:"2 Timotheo",  abbr:"2Ti",t:"NT",ch:4},
+  {id:"TIT",sw:"Tito",        abbr:"Tit",t:"NT",ch:3},
+  {id:"PHM",sw:"Filemoni",    abbr:"Flm",t:"NT",ch:1},
+  {id:"HEB",sw:"Waebrania",   abbr:"Ebr",t:"NT",ch:13},
+  {id:"JAS",sw:"Yakobo",      abbr:"Yak",t:"NT",ch:5},
+  {id:"1PE",sw:"1 Petro",     abbr:"1Pe",t:"NT",ch:5},
+  {id:"2PE",sw:"2 Petro",     abbr:"2Pe",t:"NT",ch:3},
+  {id:"1JN",sw:"1 Yohana",    abbr:"1Yo",t:"NT",ch:5},
+  {id:"2JN",sw:"2 Yohana",    abbr:"2Yo",t:"NT",ch:1},
+  {id:"3JN",sw:"3 Yohana",    abbr:"3Yo",t:"NT",ch:1},
+  {id:"JUD",sw:"Yuda",        abbr:"Yud",t:"NT",ch:1},
+  {id:"REV",sw:"Ufunuo",      abbr:"Ufu",t:"NT",ch:22},
+];
+
+const OT_CATS = [
+  {label:"Torati",ids:["GEN","EXO","LEV","NUM","DEU"]},
+  {label:"Historia",ids:["JOS","JDG","RUT","1SA","2SA","1KI","2KI","1CH","2CH","EZR","NEH","EST"]},
+  {label:"Ushairi na Hekima",ids:["JOB","PSA","PRO","ECC","SNG"]},
+  {label:"Manabii Wakubwa",ids:["ISA","JER","LAM","EZK","DAN"]},
+  {label:"Manabii Wadogo",ids:["HOS","JOL","AMO","OBA","JON","MIC","NAM","HAB","ZEP","HAG","ZEC","MAL"]},
+];
+const NT_CATS = [
+  {label:"Injili",ids:["MAT","MRK","LUK","JHN"]},
+  {label:"Historia",ids:["ACT"]},
+  {label:"Nyaraka za Paulo",ids:["ROM","1CO","2CO","GAL","EPH","PHP","COL","1TH","2TH","1TI","2TI","TIT","PHM"]},
+  {label:"Nyaraka Nyingine",ids:["HEB","JAS","1PE","2PE","1JN","2JN","3JN","JUD"]},
+  {label:"Unabii",ids:["REV"]},
+];
+
+// ════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════
+const S = {
+  testament: "OT",
+  book: null,
+  chapter: null,
+  fontSize: "md",
+  showAmp: true,
+  bookmarks: JSON.parse(localStorage.getItem("sab2_bm") || "[]"),
+  highlights: JSON.parse(localStorage.getItem("sab2_hl") || "{}"),
+  verseCache: {},      // key → array of verse texts (plain)
+  ampCache: {},        // "BOOK-CH-V" → amplified HTML
+};
+
+// ════════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════════
+function switchTab(tab) {
+  ["books","chapters","reader","search","bookmarks"].forEach(t => {
+    document.getElementById("view-"+t)?.classList.remove("active");
+    document.getElementById("tab-"+t)?.classList.remove("active");
+  });
+  document.getElementById("view-"+tab)?.classList.add("active");
+  document.getElementById("tab-"+tab)?.classList.add("active");
+  document.getElementById("scrollArea").scrollTop = 0;
+}
+
+// ════════════════════════════════════════════════
+// BOOKS VIEW
+// ════════════════════════════════════════════════
+function showTestament(t) {
+  S.testament = t;
+  document.getElementById("otBtn").classList.toggle("active", t==="OT");
+  document.getElementById("ntBtn").classList.toggle("active", t==="NT");
+  renderBooks();
+}
+
+function renderBooks() {
+  const cats = S.testament === "OT" ? OT_CATS : NT_CATS;
+  const books = BOOKS.filter(b => b.t === S.testament);
+  let html = "";
+  cats.forEach(cat => {
+    const cb = books.filter(b => cat.ids.includes(b.id));
+    if (!cb.length) return;
+    html += `<div class="section-label">${cat.label}</div><div class="books-grid">`;
+    cb.forEach(b => {
+      html += `<div class="book-card" onclick="selectBook('${b.id}')">
+        <span class="book-abbr">${b.abbr}</span>
+        <div class="book-name">${b.sw}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById("booksContainer").innerHTML = html;
+}
+
+// ════════════════════════════════════════════════
+// CHAPTERS VIEW
+// ════════════════════════════════════════════════
+function selectBook(id) {
+  S.book = BOOKS.find(b => b.id === id);
+  document.getElementById("chapBookTitle").textContent = S.book.sw;
+  let html = "";
+  for (let i = 1; i <= S.book.ch; i++) {
+    html += `<button class="ch-btn" onclick="selectChapter(${i})">${i}</button>`;
+  }
+  document.getElementById("chaptersGrid").innerHTML = html;
+  switchTab("chapters");
+}
+
+// ════════════════════════════════════════════════
+// ════════════════════════════════════════════════
+// OFFLINE VERSES DATA
+// ════════════════════════════════════════════════
+const OFFLINE_VERSES = {
+"JHN-1":[
+{v:1,t:"Hapo mwanzo <span class='amp'>[en archē — kabla ya wakati wote, kabla ya uumbaji wote]</span> alikuwako Neno <span class='amp'>[Logos — Kristo mwenyewe, akili na kusudi la Mungu kilichofanyika]</span>, na Neno alikuwako kwa Mungu <span class='amp'>[pros ton Theon — alikuwa pamoja naye, uso kwa uso, uhusiano wa milele]</span>, na Neno alikuwa Mungu <span class='amp'>[Theos — si mungu mdogo bali Mungu kamili wa kweli]</span>."},
+{v:2,t:"Huyo alikuwako hapo mwanzo kwa Mungu <span class='amp'>[uthibitisho — uhusiano huu wa Baba na Mwana haukuanza, ulikuwepo daima]</span>."},
+{v:3,t:"Vitu vyote <span class='amp'>[panta — kila kitu kilichopo bila ubaguzi]</span> vilifanyika kwa yeye <span class='amp'>[di autou — Kristo ndiye chombo cha uumbaji wote — Wakolosai 1:16]</span>; na pasipo yeye hakikufanyika chochote kilichofanyika <span class='amp'>[uthibitisho mkali — hakuna hata kiumbe kimoja kilichopita nje ya mkono wake]</span>."},
+{v:4,t:"Ndani yake <span class='amp'>[en autō — ndani yake mwenyewe, chanzo cha uzima ni yeye]</span> ulikuwako uzima <span class='amp'>[zōē — maisha ya Kimungu, si pumzi tu bali uzima wa kweli wa milele]</span>; na uzima huo ulikuwa nuru <span class='amp'>[phōs — mwanga wa kuelimisha, kuonyesha njia ya kweli]</span> ya watu."},
+{v:5,t:"Nuru <span class='amp'>[ho phōs — Kristo mwenyewe, Nuru ya kweli ya ulimwengu]</span> yanawaka gizani <span class='amp'>[en tē skotia — katika ulimwengu wa dhambi na ujinga wa kiroho]</span>; na giza halikuishinda <span class='amp'>[ou katelaben — halikuweza kuizima wala kuielewa — maana mbili zote]</span>."},
+{v:6,t:"Palikuwa na mtu aliyetumwa <span class='amp'>[apestalmenos — aliyepewa ujumbe maalum, akiwa balozi wa Mungu]</span> kutoka kwa Mungu, jina lake Yohana <span class='amp'>[Yochanan — Yahweh ni mwenye neema — nabii wa mwisho wa Agano la Kale]</span>."},
+{v:7,t:"Huyo alikuja kwa ushuhuda <span class='amp'>[martyrian — ushahidi wa macho, shahidi wa kweli]</span>, ili ashuhudie habari za nuru <span class='amp'>[si nuru yenyewe bali alikuwa akionyesha wengine Nuru]</span>, watu wote waamini <span class='amp'>[hina pantes pisteuōsin — kusudi lake lilikuwa wote, si wachache tu]</span> kwa sababu yake."},
+{v:8,t:"Yeye hakuwa nuru ile <span class='amp'>[alikuwa shahidi tu — Yohana alijua nafsi yake vizuri, hakujidai zaidi ya alivyokuwa]</span>, bali alikuja ili ashuhudie habari za nuru ile."},
+{v:9,t:"Ilikuwako nuru ya kweli <span class='amp'>[to phōs to alēthinon — nuru halisi, kamili, si kivuli wala mfano]</span>, ile iingazayo kila mtu <span class='amp'>[panta anthrōpon — bila ubaguzi wa rangi, kabila, au hali]</span>, inayokuja ulimwenguni."},
+{v:10,t:"Alikuwa ulimwenguni <span class='amp'>[en tō kosmō — alikuwepo tayari, si mgeni]</span>, na ulimwengu ulifanyika kwa yeye <span class='amp'>[uthibitisho wa uumbaji wake]</span>, wala ulimwengu haukumjua <span class='amp'>[ouk egnō — haukumtambua, haukumkubali — huzuni kubwa ya Injili]</span>."},
+{v:11,t:"Alikuja kwake mwenyewe <span class='amp'>[ta idia — nyumbani kwake mwenyewe, kwa watu wake wa kipekee Israeli]</span>, na watu wake hawakumpokea <span class='amp'>[ou parelabon — walikataa kwa makusudi, si kwa bahati]</span>."},
+{v:12,t:"Bali wote waliompokea <span class='amp'>[hoi de elabon — wote bila ubaguzi walioamua kumkubali]</span>, aliwapa uwezo <span class='amp'>[exousian — haki na nguvu kamili, si uwezo wa binadamu]</span> wa kufanyika watoto wa Mungu <span class='amp'>[tekna Theou — watoto wake wa kweli, si watumishi tu bali watoto]</span>, ndio wale waaminio katika jina lake <span class='amp'>[pisteuousin — wanaoamini kwa kuendelea, si imani ya muda]</span>;"},
+{v:13,t:"Waliozaliwa <span class='amp'>[egennēthēsan — walizaliwa upya kwa nguvu ya Mungu]</span> si kwa damu <span class='amp'>[si kwa urithi wa kimwili au familia]</span>, wala si kwa mapenzi ya mwili <span class='amp'>[si kwa maamuzi ya kibinadamu]</span>, wala si kwa mapenzi ya mtu <span class='amp'>[si kwa nguvu ya mtu yeyote]</span>, bali kwa Mungu <span class='amp'>[ek Theou — kutoka kwa Mungu peke yake, kazi yake yeye]</span>."},
+{v:14,t:"Naye Neno <span class='amp'>[ho Logos — Kristo, Neno la milele]</span> alifanyika mwili <span class='amp'>[sarx egeneto — alipiga hema miongoni mwetu, alishuka kutoka utukufu wake]</span>, akakaa kwetu <span class='amp'>[eskēnōsen — aliweka hema, kama Mungu alivyokaa katika hema la Israeli]</span>, nasi tukaona utukufu wake <span class='amp'>[doxan — mwanga wa Kimungu, uliodhihirishwa kwa miujiza na ufufuo]</span>, utukufu kama wa Mwana pekee <span class='amp'>[monogenous — wa kipekee kabisa, wa pekee wa aina yake]</span> atokaye kwa Baba <span class='amp'>[para Patros — akitoka kwake, akiwakilisha Baba kamili]</span>, amejaa neema na kweli <span class='amp'>[plērēs charitos kai alētheias — neema inayomwagika na ukweli usio na uongo]</span>."},
+{v:16,t:"Kwa maana kwa ukamilifu wake <span class='amp'>[ek tou plērōmatos autou — kutoka utajiri wake usio na mwisho]</span> sisi sote tulipokea <span class='amp'>[hēmeis pantes elabomen — wote, si wachache wa kipekee]</span>, na neema juu ya neema <span class='amp'>[charin anti charitos — wimbi la neema baada ya wimbi lingine, haziishi kamwe]</span>."},
+{v:17,t:"Kwa sababu torati <span class='amp'>[ho nomos — sheria ya Musa, inayoonyesha dhambi lakini haiwezi kuiondoa]</span> ililetwa na Musa; neema <span class='amp'>[charis — zawadi ya bure isiyostahiliwa]</span> na kweli <span class='amp'>[alētheia — ukweli kamili wa Mungu]</span> zilikuja kwa Yesu Kristo <span class='amp'>[Yeshua HaMashiach — Mwokozi Aliyetiwa Mafuta]</span>."},
+{v:18,t:"Hakuna mtu aliyemwona Mungu <span class='amp'>[wakati wowote — uwepo wake kamili hauwezi kuonekana na macho ya mwili]</span> wakati wo wote; Mwana pekee <span class='amp'>[monogenēs — wa kipekee, wa pekee kabisa]</span>, aliye katika kifua cha Baba <span class='amp'>[eis ton kolpon — mahali pa karibu kabisa, mahali pa upendo na siri]</span>, yeye ndiye aliyemfunua <span class='amp'>[exēgēsato — akamtafsiri, akamfanya ajulikane — neno la Kiingereza exegesis linatoka hapa]</span>."}
+],
+"JHN-2":[
+{v:1,t:"Siku ya tatu <span class='amp'>[nambari ya ufufuo na kukamilika — labda ishara ya ufufuo ujao]</span> yalikuwa na arusi huko Kana ya Galilaya <span class='amp'>[Kana — mji mdogo wa kaskazini, si maarufu — Mungu mara nyingi hufanya miujiza mahali pasipotarajiwa]</span>; mama yake Yesu alikuwepo."},
+{v:2,t:"Yesu naye alialikiwa <span class='amp'>[alikubaliana na arusi — Yesu alifurahi katika sherehe za kibinadamu, hakuwa wa kujiepusha na furaha]</span>, pamoja na wanafunzi wake, katika arusi ile."},
+{v:3,t:"Divai ilipoisha <span class='amp'>[aibu kubwa katika tamaduni ya Kiyahudi — familia ingeonekana vibaya mbele ya wageni wote]</span>, mama yake Yesu akamwambia, Hawana divai <span class='amp'>[sio ombi rasmi — ni kauli tu, lakini imejaa imani na matarajio]</span>."},
+{v:4,t:"Yesu akamwambia <span class='amp'>[jibu lake linaonekana kali lakini lina upole ndani yake]</span>, Mama <span class='amp'>[gunai — mwanamke — si ukosefu wa heshima bali anabainisha uhusiano wa wakati huu]</span>, nikusudialo mimi nawe nini <span class='amp'>[ti emoi kai soi — ni nini baina yangu na wewe sasa — anaonyesha wakati wake bado haujafika kumfunua hadharani]</span>? Saa yangu haijaja bado <span class='amp'>[hōra mou — wakati wa kufunuliwa kwake kwa utukufu, ukimaanisha msalaba na ufufuo]</span>."},
+{v:5,t:"Mama yake akawaambia watumishi <span class='amp'>[maneno ya imani kamili — hakukata tamaa baada ya jibu la Yesu]</span>, Lo lote atakalowaambia <span class='amp'>[hoti an legē hymin — chochote, bila kuhoji wala kupinga]</span>, fanyeni <span class='amp'>[poiēsate — fanyeni, tekelezeni kamili — ushauri bora zaidi wa Maria kwa wakristo wote]</span>."},
+{v:7,t:"Yesu akawaambia, Jazeni <span class='amp'>[gemisate — jazeni hadi mwisho, hadi kufulika]</span> yale masufuria maji. Wakayajaza <span class='amp'>[waliitii bila maswali — imani inatekeleza bila kuelewa kila kitu]</span> mpaka ukingo."},
+{v:9,t:"Basi mkuu wa sherehe alipoonja maji yaliyokuwa yamekuwa divai <span class='amp'>[maji yakawa divai — muujiza wa kwanza wa Yesu, uliofanywa kwa utulivu na siri]</span>, wala hakujua yalitoka wapi <span class='amp'>[watumishi waliojua walionyamaza — miujiza ya Mungu mara nyingi inafanywa bila kelele]</span>; bali watumishi waliojua, wale waliochota maji; mkuu wa sherehe akamwita bwana arusi,"},
+{v:11,t:"Hii ndiyo ishara <span class='amp'>[sēmeion — alama yenye maana ya kina zaidi, si mchezo tu]</span> ya kwanza aliyoifanya Yesu huko Kana ya Galilaya, na kudhihirisha utukufu wake <span class='amp'>[edoxasen — akafunua asili yake ya Kimungu kwa wachache waliomwamini]</span>; na wanafunzi wake wakamwamini <span class='amp'>[episteusan eis auton — walimwamini zaidi, imani yao ilikomaa]</span>."}
+],
+"JHN-3":[
+{v:1,t:"Palikuwa na mtu mmoja wa Mafarisayo <span class='amp'>[watu waliojiona wenye haki kwa sheria — viongozi wa kidini wa Wayahudi]</span>, jina lake Nikodemo <span class='amp'>[Nike-demos — mshindi wa watu — mtu maarufu, mwenye elimu ya juu]</span>, mkubwa wa Wayahudi <span class='amp'>[mwanachama wa Sanhedrini — baraza kuu la dini la watu 71]</span>;"},
+{v:2,t:"Huyo akaja kwa Yesu usiku <span class='amp'>[nyktós — kwa siri, akiogopa aibu mbele ya wenzake Mafarisayo]</span>, akamwambia, Rabi <span class='amp'>[Rabbi — Mwalimu mkubwa — neno la heshima kubwa]</span>, twajua kwamba wewe ni mwalimu aliyekuja kutoka kwa Mungu; kwa maana hakuna mtu awezaye kufanya ishara hizi ufanyazo wewe, isipokuwa Mungu yu pamoja naye <span class='amp'>[alikuja na hoja nzuri — alitumia akili kumfikia Yesu]</span>."},
+{v:3,t:"Yesu akajibu, akamwambia, Amin, amin, nakuambia <span class='amp'>[amēn amēn — neno la uthibitisho wa nguvu kabisa, Yesu peke yake alitumia amin mara mbili]</span>, Mtu asipozaliwa mara ya pili <span class='amp'>[anōthen — kutoka juu, kwa nguvu ya Mungu — uzazi wa kiroho wa kweli]</span>, hawezi kuuona ufalme wa Mungu <span class='amp'>[basileia tou Theou — utawala wa Mungu, si nchi ya kijiografia bali ukweli wa kiroho]</span>.","rl":true},
+{v:4,t:"Nikodemo akamwambia, Mtu akiisha kuwa mzee, awezaje kuzaliwa? Aweza kuingia tumboni mwa mama yake mara ya pili, azaliwe <span class='amp'>[Nikodemo alielewa kwa akili tu, hakuelewa kwa roho — tatizo la wanadamu wote]</span>?"},
+{v:5,t:"Yesu akajibu, Amin, amin, nakuambia, Mtu asipozaliwa kwa maji <span class='amp'>[hydatos — baadhi wanasema ubatizo, wengine wanasema Neno la Mungu — Waefeso 5:26]</span> na kwa Roho <span class='amp'>[pneumatos — Roho Mtakatifu ndiye mzazi wa pili, si binadamu yeyote]</span>, hawezi kuingia katika ufalme wa Mungu <span class='amp'>[hii ni hali ya lazima — si hiari]</span>.","rl":true},
+{v:6,t:"Kilichozaliwa kwa mwili ni mwili <span class='amp'>[asili ya dhambi inarithiwa — haiwezi kubadilishwa kwa dini au elimu]</span>; na kilichozaliwa kwa Roho ni roho <span class='amp'>[uzazi wa kiroho unazalisha maisha ya kiroho — asili mpya kabisa]</span>.","rl":true},
+{v:7,t:"Usistaajabu kwa sababu nilikuambia, Imewapasa ninyi kuzaliwa mara ya pili <span class='amp'>[dei — ni lazima, si hiari — hakuna njia nyingine ya kwenda kwa Mungu]</span>.","rl":true},
+{v:8,t:"Upepo <span class='amp'>[pneuma — neno moja la Kigiriki kwa upepo na Roho — mfano mzuri wa Roho Mtakatifu]</span> huvuma upendapo, na sauti yake waisikia; bali hujui utokapo wala uendapo <span class='amp'>[kazi ya Roho Mtakatifu ni ya siri — haionekani lakini matokeo yake yanaonekana]</span>; kila mtu aliyezaliwa kwa Roho ni vivyo hivyo.","rl":true},
+{v:14,t:"Na kama vile Musa alivyomwinua nyoka jangwani <span class='amp'>[Hesabu 21:8-9 — nyoka wa shaba — ishara ya Kristo atakayeinuliwa msalabani]</span>, vivyo hivyo Mwana wa Adamu hana budi kuinuliwa <span class='amp'>[hypsōthēnai — kuinuliwa juu kwenye msalaba, basi kwa utukufu mbinguni]</span>;","rl":true},
+{v:15,t:"Ili kila mtu aaminiye <span class='amp'>[pas ho pisteuōn — kila mmoja, bila ubaguzi, anayeamini kwa kuendelea]</span> apate uzima wa milele katika yeye <span class='amp'>[en autō — ndani yake, kwa muungano naye si mbali naye]</span>.","rl":true},
+{v:16,t:"Kwa maana Mungu <span class='amp'>[Baba wa mbinguni, chanzo cha upendo wote]</span> aliupenda <span class='amp'>[ēgapēsen — akapenda kwa agapē — upendo wa kujitoa usio na masharti]</span> ulimwengu <span class='amp'>[ton kosmon — wanadamu wote waliopotea, si ulimwengu wa kimwili]</span> hivi, hata akamtoa <span class='amp'>[edōken — alimpa kwa hiari yake mwenyewe, zawadi ya bure]</span> Mwanawe <span class='amp'>[ton Huion autou — Mwanawe wa pekee, wa kipekee kabisa]</span> wa pekee, ili kila mtu <span class='amp'>[pas ho — kila mmoja bila ubaguzi]</span> amwaminiye <span class='amp'>[pisteuōn — anayeamini kwa kuendelea, imani hai]</span> asipotee <span class='amp'>[apollētai — asianguke katika uharibifu wa milele]</span>, bali awe na uzima wa milele <span class='amp'>[zōēn aiōnion — maisha ya ubora wa Kimungu yanayoanza sasa na kuendelea milele]</span>.","rl":true},
+{v:17,t:"Kwa maana Mungu hakumtuma Mwanawe ulimwenguni <span class='amp'>[ouk apesteilen — kusudi halikusema hukumu bali wokovu]</span> ili auhukumu ulimwengu <span class='amp'>[bali watu wengi wanafikiri Mungu ana hasira tu]</span>; bali ulimwengu uokolewe <span class='amp'>[sōthē — uokolewa kabisa, usalimishwe]</span> kwa yeye.","rl":true},
+{v:36,t:"Aaminiye Mwana <span class='amp'>[ho pisteuōn — anayeamini kwa kuendelea]</span> anao uzima wa milele <span class='amp'>[echei — anao SASA, si atakapopata — ni ukweli wa wakati wa sasa]</span>; asiyemtii Mwana <span class='amp'>[apeithōn — anayekataa kutii kwa makusudi]</span> hataona uzima <span class='amp'>[ou opsetai zōēn — hataona wala kuonja maisha ya kweli]</span>; bali ghadhabu ya Mungu <span class='amp'>[orgē tou Theou — hukumu yake ya haki inayostahili]</span> inakaa juu yake."}
+],
+"JHN-4":[
+{v:4,t:"Ilikuwa imembidi apite katika Samaria <span class='amp'>[edei — ilikuwa lazima kwa mkakati wa Mungu, si tu njia ya kijiografia — Wayahudi walikwepa Samaria]</span>."},
+{v:7,t:"Akaja mwanamke Msamaria <span class='amp'>[gunē ek tēs Samareias — mtu aliyedharauliwa kabisa — mwanamke, Msamaria, na mwenye dhambi]</span> kuchota maji. Yesu akamwambia, Nipe maji ninywe <span class='amp'>[ombi rahisi lililofungua mazungumzo ya kina ya kiroho]</span>.","rl":true},
+{v:10,t:"Yesu akajibu, akamwambia, Kama ungalijua <span class='amp'>[ei ēdeis — kama ungalikuwa na ujuzi kamili]</span> kipawa cha Mungu <span class='amp'>[tēn dōrean tou Theou — zawadi yake ya bure, wokovu]</span>, na ni nani akuambiaye, Nipe maji ninywe; ungalimwomba wewe, naye angalikupa maji ya uzima <span class='amp'>[hydōr zōn — maji hai, yanayotiririka, yenye nguvu — Roho Mtakatifu]</span>.","rl":true},
+{v:14,t:"Bali mtu yeyote atakayekunywa maji yale nitakayompa mimi <span class='amp'>[maji ya Roho, Neno la Mungu, wokovu]</span> hataona kiu milele <span class='amp'>[ou mē dipsēsei eis ton aiōna — kamwe, milele — ahadi kali]</span>; bali maji nitakayompa yatakuwa ndani yake <span class='amp'>[en autō — ndani yake mwenyewe, si nje]</span> chemchemi ya maji <span class='amp'>[pēgē hydatos — chanzo kinachobubujika kila wakati]</span> yakibubujika <span class='amp'>[hallomenou — yakichemka, yakidunduka — si maji yaliyosimama]</span> hata uzima wa milele.","rl":true},
+{v:23,t:"Lakini saa inakuja, na sasa ipo <span class='amp'>[kai nyn estin — tayari imeanza wakati Yesu alisema hivi]</span>, ambapo waabuduo wa kweli <span class='amp'>[alēthinoi proskunētai — si mahali pa ibada bali moyo wa ibada ndiyo muhimu]</span> watamwabudu Baba katika roho <span class='amp'>[en pneumati — kwa nguvu ya Roho Mtakatifu]</span> na kweli <span class='amp'>[kai alētheia — kwa ukweli wa Neno lake, si mila tu]</span>; kwa maana Baba awatafuta watu kama hao wamwabuduo.","rl":true},
+{v:24,t:"Mungu ni Roho <span class='amp'>[pneuma ho Theos — asili yake ni ya kiroho, hana mwili — tofauti na miungu ya sanamu]</span>; nao wanaomwabudu yeye, imewapasa kumwabudu katika roho na kweli <span class='amp'>[lazima ibada iwe ya kweli ya moyoni, si utendaji wa nje tu]</span>.","rl":true}
+],
+"JHN-10":[
+{v:7,t:"Basi Yesu akasema tena, Amin, amin, nawaambia, Mimi ndimi mlango wa kondoo <span class='amp'>[hē thyra tōn probatōn — mlango pekee wa wokovu, hakuna njia nyingine]</span>.","rl":true},
+{v:9,t:"Mimi ndimi mlango <span class='amp'>[egō eimi hē thyra — mimi na mimi peke yangu ndiye mlango]</span>; mtu yeyote akiingia kwa njia yangu <span class='amp'>[di emou — kupitia kwangu, si njia nyingine yoyote]</span> ataokoka, naye ataingia na kutoka <span class='amp'>[ataishi kwa uhuru na usalama kamili]</span>, na kupata malisho <span class='amp'>[nomēn — chakula cha kiroho kinachotosha]</span>.","rl":true},
+{v:10,t:"Mwizi <span class='amp'>[ho kleptēs — shetani na wafuasi wake, walimu wa uongo]</span> haji ila aibe na achinje na kuangamiza <span class='amp'>[kusudi lake ni uharibifu wa maisha — dhambi, uongo, kifo]</span>; mimi nalikuja <span class='amp'>[ego ēlthon — mimi nilikuja kwa kusudi maalum]</span> ili wawe na uzima <span class='amp'>[zōēn — maisha ya kweli ya Kimungu]</span> na wawe nao tele <span class='amp'>[perisson — kwa wingi kupita kiasi, zaidi ya mahitaji yao yote]</span>.","rl":true},
+{v:11,t:"Mimi ndimi mchungaji mwema <span class='amp'>[ho poimēn ho kalos — mchungaji bora, kamili, wa kweli]</span>; mchungaji mwema hutoa maisha yake kwa ajili ya kondoo <span class='amp'>[tithēsin — hutoa kwa hiari yake mwenyewe, si kulazimishwa]</span>.","rl":true},
+{v:27,t:"Kondoo zangu <span class='amp'>[ta probata ta ema — wale wanaonikuwa wangu kwa imani]</span> waisikia sauti yangu <span class='amp'>[akouei — wanasikia na kutii — si kusikia tu bali kufuata]</span>, nami nawajua <span class='amp'>[ginōskō — ninawajua kwa upendo wa karibu, si ujuzi wa mbali]</span>, nao wanifuata <span class='amp'>[akolouthousin — wanafuata kwa kuendelea, si mara moja tu]</span>;","rl":true},
+{v:28,t:"Nami mimi huwapa uzima wa milele <span class='amp'>[zōēn aiōnion didōmi — ninawapa sasa, ni ukweli wa sasa]</span>; wala hawataangamia kamwe <span class='amp'>[ou mē apolōntai eis ton aiōna — kamwe, milele — ahadi ya nguvu kabisa]</span>, wala mtu yeyote hatawang'oa mkononi mwangu <span class='amp'>[oud' harpasei tis auta — hakuna nguvu yoyote, shetani, dhambi, au kifo, kinachoweza kuwaondoa]</span>.","rl":true}
+],
+"JHN-11":[
+{v:25,t:"Yesu akamwambia, Mimi ndimi ufufuo <span class='amp'>[egō eimi hē anastasis — yeye mwenyewe ndiye ufufuo, si tukio tu bali mtu]</span>, na uzima <span class='amp'>[kai hē zōē — na maisha yenyewe — nje yake hakuna uzima wa kweli]</span>; aaminiye mimi, ajapokufa, ataishi <span class='amp'>[kān apothanē zēsetai — hata kama amekufa kimwili, ataishi kwa kuendelea]</span>;","rl":true},
+{v:26,t:"Naye kila mtu aishiye <span class='amp'>[pas ho zōn — kila mtu aliye hai sasa]</span> na kuamini mimi <span class='amp'>[kai pisteuōn eis eme — na anayeamini ndani yangu kwa kuendelea]</span> hataona mauti milele <span class='amp'>[ou mē apothanē eis ton aiōna — kifo cha pili, kifo cha milele, hakitamgusa kamwe]</span>. Je, waamini hili <span class='amp'>[pisteueis touto — swali la moja kwa moja la imani ya kibinafsi]</span>?","rl":true},
+{v:35,t:"Yesu akalia <span class='amp'>[edakrysen — alitoa machozi — mstari mfupi zaidi Bibliani, lakini wenye nguvu kubwa — Mungu anayelia na mwanadamu]</span>."}
+],
+"JHN-14":[
+{v:1,t:"Msifadhaike <span class='amp'>[mē tarassesthō — msiwe na wasiwasi, msiogope — amri ya nguvu]</span> miyo yenu <span class='amp'>[hē kardia hymōn — mioyo yenu yote, hisia, akili, na mapenzi]</span>; mnamwamini Mungu, niaminini na mimi <span class='amp'>[imani katika Yesu ni sawa na imani katika Mungu — ni sawa kabisa]</span>.","rl":true},
+{v:2,t:"Katika nyumba ya Baba yangu <span class='amp'>[en tē oikia tou Patros mou — mbinguni, mahali pa Baba]</span> mna makao <span class='amp'>[monai pollai — vyumba vingi, nafasi ya kutosha kwa wote]</span> mengi; kama si hivyo, ningaliwaambia <span class='amp'>[Yesu ni mkweli — kama mbinguni isingekuwa kweli, angelisema]</span>; maana naenda kuwaandalia mahali <span class='amp'>[hetoimasai topon — anaenda kufanya maandalizi mahususi kwa ajili yenu]</span>.","rl":true},
+{v:6,t:"Yesu akamwambia, Mimi ndimi njia <span class='amp'>[hē hodos — njia pekee, si moja ya njia nyingi]</span>, na kweli <span class='amp'>[kai hē alētheia — ukweli wote kamili umejumuishwa ndani yake]</span>, na uzima <span class='amp'>[kai hē zōē — maisha yenyewe, chanzo cha uzima wote]</span>; mtu haji kwa Baba <span class='amp'>[pros ton Patera — kwa Baba wa mbinguni, chanzo cha wokovu]</span>, ila kwa njia ya mimi <span class='amp'>[ei mē di emou — isipokuwa kupitia mimi peke yangu — madai makubwa, ya kipekee kabisa]</span>.","rl":true},
+{v:14,t:"Mkiniomba neno lolote <span class='amp'>[ean ti aitēsēte — chochote, bila kikomo cha mada]</span> katika jina langu <span class='amp'>[en tō onomati mou — kwa mamlaka yangu, kwa muungano nami]</span>, mimi nitalifanya <span class='amp'>[egō poiēsō — mimi mwenyewe nitalifanya, si mtu mwingine]</span>.","rl":true},
+{v:16,t:"Nami nitamwomba Baba <span class='amp'>[kagō erōtēsō ton Patera — Yesu mwenyewe ataomba kwa niaba yetu — mwombezi wetu]</span>, naye atawapa Msaidizi mwingine <span class='amp'>[allon Paraklēton — Msaidizi mwingine kama mimi, wa aina ile ile — Roho Mtakatifu]</span>, ili akae nanyi milele <span class='amp'>[hina meth' hymōn eis ton aiōna mēnē — milele, tofauti na Yesu aliyeenda — Roho anakaa daima]</span>;","rl":true},
+{v:17,t:"Roho wa kweli <span class='amp'>[to pneuma tēs alētheias — Roho anayeongoza katika ukweli wote]</span>, ambaye ulimwengu hauwezi kumpokea <span class='amp'>[ou dynatai labein — hauwezi, si hiari tu bali kutoweza]</span>; kwa sababu haumwoni wala haumjui <span class='amp'>[ulimwengu unaona mambo ya nje tu, hauwezi kuona ya kiroho]</span>; bali ninyi mnamjua <span class='amp'>[hymeis ginōskete — ninyi mnajua kwa uzoefu wa karibu]</span>, kwa sababu anakaa kwenu <span class='amp'>[par' hymin menei — anakaa pamoja nanyi kila wakati]</span>, naye atakuwa ndani yenu <span class='amp'>[en hymin estai — ataingia ndani yenu — ahadi ya Pentekoste]</span>.","rl":true},
+{v:26,t:"Lakini huyo Msaidizi <span class='amp'>[ho de Paraklētos — Roho Mtakatifu, Msaidizi, Mfariji, Mtetezi]</span>, Roho Mtakatifu <span class='amp'>[to Pneuma to Hagion — Roho aliye Mtakatifu, wa tatu wa Utatu]</span>, ambaye Baba atampeleka kwa jina langu <span class='amp'>[en tō onomati mou — kwa mamlaka yangu, kutoka kwangu]</span>, atawafundisha mambo yote <span class='amp'>[panta — yote bila kubakiza]</span>, na kuwakumbusha yote niliyowaambia <span class='amp'>[kumbukumbu ya Neno ni kazi ya Roho Mtakatifu — si nguvu ya binadamu]</span>.","rl":true}
+],
+"JHN-15":[
+{v:1,t:"Mimi ndimi mzabibu wa kweli <span class='amp'>[hē ampelos hē alēthinē — si mzabibu wa ishara bali wa kweli, kamili — Israeli alikuwa mzabibu ulioshindwa Isaya 5]</span>, na Baba yangu ndiye mkulima <span class='amp'>[ho geōrgos — mkulima anayejali, anayekata na kutunza kwa upendo]</span>.","rl":true},
+{v:4,t:"Kaeni ndani yangu <span class='amp'>[meinate en emoi — kaeni, dumu — amri ya kuendelea kuishi]</span>, nami nitakaa ndani yenu <span class='amp'>[kagō en hymin — ushirikiano wa pande mbili, si upande mmoja tu]</span>. Kama vile tawi lisivyoweza kuzaa peke yake <span class='amp'>[haliwezi kwa nguvu zake mwenyewe — tegemeo kamili]</span>, lisingebaki katika mzabibu; vivyo hivyo nanyi msipokaa ndani yangu <span class='amp'>[bila yeye haiwezekani kuzaa matunda ya kweli ya kiroho]</span>.","rl":true},
+{v:5,t:"Mimi ndimi mzabibu, ninyi mmekuwa matawi <span class='amp'>[hymeis ta klēmata — nyinyi ni sehemu yangu, mmiunganika nami]</span>; akaaye ndani yangu nami nikae ndani yake, huyo huzaa <span class='amp'>[pheerei — huzaa kwa kuendelea, ni matokeo ya asili ya kukaa]</span> sana <span class='amp'>[karpon polun — matunda mengi ya aina nyingi — upendo, furaha, amani]</span>; maana pasipo mimi ninyi hamwezi kufanya kitu chochote <span class='amp'>[chōris emou ou dynasthe poiein ouden — bila mimi, sifuri kabisa — ukweli mkali lakini wa uhakika]</span>.","rl":true},
+{v:13,t:"Mtu hana upendo mwingi kuliko huu <span class='amp'>[meizona tautēs agapēn — kipimo cha juu kabisa cha upendo]</span>, wa kuutoa uhai wake kwa ajili ya rafiki zake <span class='amp'>[hyper tōn philōn autou — kwa ajili ya wapendwa wake — Yesu alifanya hili kwa ajili yetu]</span>.","rl":true},
+{v:16,t:"Ninyi hamkunichagua mimi <span class='amp'>[ouch hymeis me exelexasthe — hamkuchagua kwanza — ukweli muhimu wa wokovu]</span>, bali mimi niliwachagua ninyi <span class='amp'>[all' egō exelexamēn hymas — mimi niliwachagua kwa makusudi kabla ya uumbaji]</span>, na kuwaweka <span class='amp'>[kai ethēka — niliwatengea, nikawapangia]</span>, ili ninyi mwende na mzae matunda <span class='amp'>[hupagēte kai karpon pherēte — kusudi la kuchaguliwa ni kutumika na kuzaa]</span>, na matunda yenu yadumu <span class='amp'>[kai ho karpos hymōn menē — si matunda ya muda bali ya kudumu milele]</span>.","rl":true}
+],
+"JHN-16":[
+{v:33,t:"Haya nawaambia <span class='amp'>[tauta lelalēka hymin — maneno haya yote tuliyozungumza usiku huu]</span> ili mpate amani ndani yangu <span class='amp'>[en emoi eirēnēn echēte — amani inayopatikana ndani yangu, si nje yangu]</span>. Mtakuwa na dhiki duniani <span class='amp'>[en tō kosmō thlipsin hexete — ukweli usio na budi — si kama mtu wa dini atakavyosema]</span>; lakini jipeni moyo <span class='amp'>[thaersete — jisimamishe, simameni imara — amri si maombi]</span>; mimi nimeushinda ulimwengu <span class='amp'>[egō nenikēka ton kosmon — nimeshinda tayari, wakati uliopita — ushindi ni ukweli wa sasa]</span>.","rl":true}
+],
+"JHN-17":[
+{v:3,t:"Na uzima wa milele ndio huu <span class='amp'>[hautē de estin hē aiōnios zōē — ufafanuzi wa Yesu mwenyewe wa uzima wa milele — si mahali bali kumjua Mungu]</span>, kukujua wewe <span class='amp'>[hina ginōskōsin se — kujua kwa uzoefu wa karibu, si ujuzi wa akili tu]</span>, Mungu wa pekee wa kweli <span class='amp'>[ton monon alēthinon Theon — mmoja pekee wa kweli, tofauti na miungu ya uongo]</span>, na kumjua Yesu Kristo uliyemtuma <span class='amp'>[kai hon apesteilas Iēsoun Christon — kumjua Yesu ni sawa na kumjua Mungu]</span>.","rl":true},
+{v:17,t:"Uwatakase <span class='amp'>[hagiason — watenga kwa matumizi yako, wafanye watakatifu]</span> kwa njia ya ile kweli yako <span class='amp'>[en tē alētheia sou — kwa Neno lako la kweli]</span>; Neno lako ndiyo kweli <span class='amp'>[ho logos ho sos alētheia estin — Biblia ni kweli — si kwa sehemu bali yote]</span>.","rl":true},
+{v:20,t:"Wala siwaombei hawa peke yao <span class='amp'>[ou peri toutōn de erōtō monon — sala hii inakujumuisha wewe pia]</span>, bali na wale watakaoniambia kwa sababu ya neno lao <span class='amp'>[wote watakaomwamini kwa karne zote — akiomba kwa ajili yetu leo]</span>;","rl":true},
+{v:21,t:"Wote wawe wamoja <span class='amp'>[hina pantes hen ōsin — umoja wa kweli, si umoja wa shirika tu bali wa kiroho]</span>; kama vile wewe Baba ulivyo ndani yangu, nami ndani yako <span class='amp'>[umoja kama ule wa Utatu — wa upendo na kusudi]</span>, hao nao wawe ndani yetu <span class='amp'>[en hēmin — ndani ya Utatu, kushiriki katika upendo wa Kimungu]</span>; ili ulimwengu upate kuamini <span class='amp'>[umoja wa wakristo ni ushuhuda mkubwa zaidi kwa ulimwengu]</span> kwamba wewe ulunituma.","rl":true}
+],
+"JHN-20":[
+{v:19,t:"Ilipokuwa jioni ya siku ile, siku ya kwanza ya juma <span class='amp'>[mia tōn sabbatōn — Jumapili ya kwanza, siku ya ufufuo — hii ndiyo sababu wakristo wanaiabudu Jumapili]</span>, na milango imefungwa <span class='amp'>[tōn thyrōn kekleismenōn — kwa woga wa Wayahudi — wanafunzi walikuwa wamefungika kwa hofu]</span>, Yesu alikuja, akasimama katikati yao <span class='amp'>[ēlthen kai estē eis to meson — alipita kuta zilizofungwa — mwili wake wa ufufuo ulikuwa tofauti]</span>, akawaambia, Amani iwe kwenu <span class='amp'>[eirēnē hymin — salamu ya kwanza ya Yesu baada ya ufufuo ni amani — si lawama]</span>.","rl":true},
+{v:28,t:"Tomaso akajibu, akamwambia, Bwana wangu <span class='amp'>[ho Kyrios mou — Bwana wangu, mkubwa wangu]</span> na Mungu wangu <span class='amp'>[kai ho Theos mou — na Mungu wangu — ungamo la wazi kabisa la Uungu wa Yesu]</span>!"},
+{v:29,t:"Yesu akamwambia, Kwa sababu umeniona <span class='amp'>[heōrakas — umekwisha kuona kwa macho yako]</span> umeniamini; wamebarikiwa wale wasioona <span class='amp'>[hoi mē idontes — wote wasioona kwa macho — wewe na mimi]</span>, wakaamini <span class='amp'>[kai pisteusantes — na bado wanaamini — hii ni baraka yetu]</span>!","rl":true},
+{v:31,t:"Lakini hizi zimeandikwa <span class='amp'>[tauta de gegraptai — kila neno limeandikwa kwa makusudi]</span> ili mpate kuamini <span class='amp'>[hina pisteuēte — ili muendelee kuamini — kusudi la Injili ya Yohana]</span> ya kwamba Yesu ndiye Kristo <span class='amp'>[Iēsous estin ho Christos — Yesu ndiye Masihi aliyeahidiwa]</span>, Mwana wa Mungu <span class='amp'>[ho Huios tou Theou — Mwana wa Mungu wa kweli]</span>; na kwa kuamini mpate uzima kwa jina lake."}
+],
+"JHN-21":[
+{v:15,t:"Basi walipokwisha kula, Yesu akamwambia Simoni Petro, Simoni, mwana wa Yohana <span class='amp'>[anamkumbusha jina lake la zamani kabla hajaitwa Petro — anauliza swali la moyoni mwake]</span>, wananipenda <span class='amp'>[agapas me — unanipenda kwa agapē — upendo wa kujitoa]</span> zaidi ya hawa? Akamwambia, Ndiyo, Bwana; wewe unajua kwamba nakupenda <span class='amp'>[philō se — Petro anatumia philia — upendo wa urafiki — anashuka chini kidogo, ana unyenyekevu baada ya kumkana]</span>. Akamwambia, Lisha wana-kondoo wangu <span class='amp'>[boske ta arnia mou — kulisha — kazi ya mchungaji — upendo unaothibitishwa kwa kazi]</span>.","rl":true},
+{v:25,t:"Basi yako mambo mengi mengine aliyoyafanya Yesu <span class='amp'>[polla kai alla — kuna zaidi, mengi sana]</span>; ambayo kama yangeandikwa <span class='amp'>[katha ean graphētai — kama yangerekodiwa yote]</span> yote moja moja <span class='amp'>[kath' hen — kwa undani wa kila kimoja]</span>, nadhani hata ulimwengu wenyewe <span class='amp'>[mfano wa kisanaa unaonyesha ukweli mkubwa wa upendo wa Mungu usioweza kupimika]</span> haungeweza kuvimba vitabu vitakavyoandikwa."}
+],
+"ROM-1":[
+{v:1,t:"Mimi Paulo <span class='amp'>[Paulos — jina lake la Kirumi, Shaulo kwa Kiebrania — aliyebadilishwa kabisa na Kristo]</span>, mtumwa wa Yesu Kristo <span class='amp'>[doulos — mtumwa, si mhudumu tu bali mmilikiwa kamili]</span>, aliyeitwa <span class='amp'>[klētos — aliyeitwa kwa makusudi na Mungu, si kwa bahati]</span> kuwa mtume <span class='amp'>[apostolos — aliyetumwa na mamlaka ya mkubwa]</span>, aliyengwa <span class='amp'>[aphōrismenos — aliyetenganishwa, kuwekwa kando kwa kusudi maalum]</span> kwa ajili ya injili ya Mungu,"},
+{v:16,t:"Kwa maana mimi sionei aibu injili ya Kristo <span class='amp'>[ou gar epaischunomai to euangelion — hana aibu wala hofu — tofauti na wengi wetu]</span>; kwa sababu ni nguvu ya Mungu <span class='amp'>[dynamis gar Theou estin — nguvu ya Mungu mwenyewe, si nguvu ya binadamu]</span> iletayo wokovu <span class='amp'>[eis sōtērian — wokovu kamili wa mwili, roho, na nafsi]</span> kwa kila aaminiye <span class='amp'>[panti tō pisteuonti — kila mmoja anayeamini, bila ubaguzi]</span>, kwa Myahudi kwanza, na kwa Myunani pia."},
+{v:17,t:"Kwa maana ndani yake <span class='amp'>[en autō — ndani ya Injili yenyewe]</span> haki ya Mungu <span class='amp'>[dikaiosynē Theou — haki yake kamili inayotolewa kama zawadi]</span> imefunuliwa <span class='amp'>[apokalyptetai — inafunuliwa, inadhihirishwa]</span>, ikitokana na imani hata imani <span class='amp'>[ek pisteōs eis pistin — kutoka imani kwenda imani, zaidi na zaidi]</span>; kama ilivyoandikwa, Mwenye haki ataishi <span class='amp'>[kutoka Habakuki 2:4 — kanuni ya msingi ya Agano Jipya]</span> kwa imani."}
+],
+"ROM-3":[
+{v:23,t:"Kwa sababu wote wamefanya dhambi <span class='amp'>[pantes gar hēmarton — wote bila ubaguzi — Myahudi, Mzungu, Mwafrika — hakuna aliyebaki]</span>, na kupungukiwa na utukufu wa Mungu <span class='amp'>[kai hysterountai tēs doxēs tou Theou — wanakosekana, wana upungufu wa Kimungu]</span>;"},
+{v:24,t:"Wakihesabiwa haki <span class='amp'>[dikaioumenoi dōrean — wakihesabiwa haki bure, kwa zawadi — si kwa kustahili]</span> bure kwa neema yake <span class='amp'>[tē autou chariti — neema yake tu, si yetu]</span>, kwa njia ya ukombozi <span class='amp'>[dia tēs apolutrōseōs — kwa bei iliyolipwa — damu ya Kristo]</span> ulioko katika Kristo Yesu;"}
+],
+"ROM-5":[
+{v:1,t:"Basi tukiisha kuhesabiwa haki <span class='amp'>[dikaiōthentes oun — baada ya kuhesabiwa haki — hii ni ukweli uliokwisha kutokea]</span> kwa imani <span class='amp'>[ek pisteōs — kwa imani peke yake, si matendo]</span>, tunao amani <span class='amp'>[eirēnēn echomen — tunao amani ya kweli — si hisia bali hali ya uhusiano na Mungu]</span> na Mungu kwa njia ya Bwana wetu Yesu Kristo;"},
+{v:8,t:"Bali Mungu <span class='amp'>[ho de Theos — Mungu mwenyewe, si mwanadamu]</span> alidhihirisha pendo lake mwenyewe kwetu <span class='amp'>[tēn heautou agapēn — upendo wake wa pekee, wa kipekee]</span> kwa kuwa Kristo alikufa kwa ajili yetu <span class='amp'>[Christos hyper hēmōn apethanen — badala yetu, kwa niaba yetu]</span>, tulipokuwa tungali wenye dhambi <span class='amp'>[eti hamartōlōn ontōn hēmōn — hatukubadilika kwanza — Mungu alipenda wakati tulikuwa maadui wake]</span>."}
+],
+"ROM-8":[
+{v:1,t:"Basi sasa hakuna hukumu ya adhabu <span class='amp'>[ouden ara nyn katakrima — hakuna kabisa, chembe moja ya hatia haibaki]</span> kwa wale walio katika Kristo Yesu <span class='amp'>[tois en Christō Iēsou — wale waliounganika naye kwa imani]</span>."},
+{v:11,t:"Na kwa kuwa Roho wake <span class='amp'>[to pneuma autou — Roho wa Mungu mwenyewe, si nguvu ya kawaida]</span> yeye aliyemfufua Yesu katika wafu <span class='amp'>[tou egeirantos Iēsoun ek nekrōn — nguvu ile ile ya ufufuo]</span> anakaa ndani yenu <span class='amp'>[oikei en hymin — anakaa, amefanya makao ndani yenu]</span>, yeye aliyemfufua Kristo katika wafu <span class='amp'>[Roho yule yule wa ufufuo]</span> ataihuisha <span class='amp'>[zōopoiēsei — ataipa uzima, ataifufua]</span> miili yenu iliyo ya kufa <span class='amp'>[ta thnēta sōmata hymōn — miili yenu ya sasa inayoweza kufa — itafufuliwa]</span> kwa Roho wake akaaye ndani yenu."},
+{v:28,t:"Nasi tunajua <span class='amp'>[oidamen — tunajua kwa uhakika kamili, si nadhani]</span> ya kwamba mambo yote <span class='amp'>[panta — kila kitu bila ubaguzi, maumivu, furaha, hasara, mapato, ugonjwa]</span> hufanya kazi pamoja kwa wema <span class='amp'>[synergei eis agathon — yanashirikiana kama orchestra ya Mungu]</span> kwa wale wampendao Mungu <span class='amp'>[tois agapōsin ton Theon — wanaompenda kwa hiari yao]</span>, kwa wale walioitwa kwa kusudi lake."},
+{v:31,t:"Basi tutasema nini katika mambo haya <span class='amp'>[ti oun eroumen pros tauta — swali la nguvu linalotarajia jibu moja tu]</span>? Mungu akiwa upande wetu <span class='amp'>[ei ho Theos hyper hēmōn — Mungu wa ulimwengu yote yuko upande wetu]</span>, ni nani aliye juu yetu <span class='amp'>[tis kath' hēmōn — hakuna yeyote anayeweza kushinda]</span>?"},
+{v:37,t:"Lakini katika mambo haya yote <span class='amp'>[all' en toutois pasin — katika mazingira haya yote magumu]</span> tunashinda <span class='amp'>[hypernikōmen — tunashinda zaidi ya kushinda, ushindi kupita kiasi]</span> kwa yeye aliyetupenda <span class='amp'>[dia tou agapēsantos hēmas — si kwa nguvu zetu bali kwa nguvu ya upendo wake]</span>."},
+{v:38,t:"Kwa maana nimekuwa na hakika <span class='amp'>[pepeismai — nimeshawishika kabisa, sina mashaka yoyote]</span>, kwamba wala mauti <span class='amp'>[thanatos — kifo chenyewe hakiwezi]</span>, wala uzima <span class='amp'>[zōē — hata maisha haya hayawezi]</span>, wala malaika <span class='amp'>[angeloi — hata viumbe vya mbinguni]</span>, wala falme <span class='amp'>[archai — mamlaka yoyote]</span>, wala yaliyopo, wala yatakayokuwa, wala wenye nguvu,"},
+{v:39,t:"Wala yaliyojuu, wala yaliyochini <span class='amp'>[upeo wote wa uumbaji]</span>, wala kiumbe kingine chochote <span class='amp'>[ktisis — kiumbe chochote kilichopo au kinachoweza kufikirika]</span>, kitaweza kututenga <span class='amp'>[dynēsetai hēmas chōrisai — haiwezi, nguvu yake haifikii]</span> na upendo wa Mungu <span class='amp'>[apo tēs agapēs tou Theou — upendo wake mkamilifu wa milele]</span>, ulio katika Kristo Yesu Bwana wetu."}
+],
+"EPH-1":[
+{v:3,t:"Ahimidiwe Mungu na Baba wa Bwana wetu Yesu Kristo <span class='amp'>[eulogētos ho Theos — asifiwe, astahili sifa na utukufu wote]</span>, aliyetubariki <span class='amp'>[eulogēsas hēmas — ametubariki tayari, ni ukweli wa wakati uliopita]</span> kwa kila baraka ya rohoni <span class='amp'>[en pasē eulogia pneumatikē — kila baraka, si baadhi tu — yote]</span> katika Kristo Yesu <span class='amp'>[en tois epouraniois en Christō — katika maeneo ya mbinguni, ndani ya Kristo]</span>."},
+{v:4,t:"Kama vile alivyotuchagua <span class='amp'>[exelexato hēmas — alichagua yeye mwenyewe, si sisi]</span> katika yeye <span class='amp'>[en autō — ndani ya Kristo, muungano na Yesu]</span> kabla ya kuwekwa misingi ya ulimwengu <span class='amp'>[pro katabolēs kosmou — kabla ya uumbaji, kabla ya wakati wote]</span>, tuwe watakatifu <span class='amp'>[einai hēmas hagious — tuwe watenga, wa Mungu]</span> na wasio na lawama <span class='amp'>[kai amōmous — bila kasoro, kamili mbele yake]</span> mbele yake katika upendo;"},
+{v:7,t:"Ambaye katika yeye <span class='amp'>[en hō — ndani yake, muungano wetu na Kristo]</span> tunao ukombozi wetu <span class='amp'>[tēn apolutrōsin — ukombozi wetu, ni ukweli wa sasa]</span> kwa damu yake <span class='amp'>[dia tou haimatos autou — bei iliyolipwa — damu ya Kristo]</span>, msamaha wa makosa <span class='amp'>[tēn aphesin tōn paraptōmatōn — msamaha kamili wa makosa yote]</span>, kwa kadiri ya utajiri wa neema yake <span class='amp'>[kata to ploutos tēs charitos autou — kwa wingi wa neema yake isiyo na kikomo]</span>;"}
+],
+"EPH-2":[
+{v:4,t:"Lakini Mungu <span class='amp'>[ho de Theos — Mungu mwenyewe, si mtu]</span>, kwa kuwa ni mwingi wa rehema <span class='amp'>[plousios ōn en eleei — tajiri katika rehema, si kidogo]</span>, kwa upendo wake mkubwa <span class='amp'>[dia tēn pollēn agapēn autou — kwa sababu ya upendo wake mkubwa usio na kipimo]</span> alioupenda nasi,"},
+{v:5,t:"Hata tulipokuwa wafu <span class='amp'>[kai ontas hēmas nekrous — wakati tulipokuwa wafu kabisa kwa dhambi — hatukuwa wagonjwa tu bali wafu]</span> kwa makosa yetu <span class='amp'>[tois paraptōmasin — katika dimbwi la makosa yetu]</span>, alituhuisha pamoja na Kristo <span class='amp'>[synezōopoiēsen — alitupa uzima pamoja naye — muungano kamili]</span>; (mmeokolewa kwa neema <span class='amp'>[chariti este sesōsmenoi — mmeokolewa tayari, ni ukweli wa wakati uliopita wenye matokeo ya sasa]</span>;)"},
+{v:8,t:"Kwa maana mmeokolewa <span class='amp'>[sesōsmenoi este — mmekwisha kuokolewa, ni ukweli wa kudumu]</span> kwa neema <span class='amp'>[chariti — kwa neema peke yake, zawadi ya bure]</span>, kwa njia ya imani <span class='amp'>[dia pisteōs — kwa njia ya imani, si matendo]</span>; ambayo hiyo haikutoka kwenu wenyewe <span class='amp'>[kai touto ouk ex hymōn — hata imani yenyewe ni zawadi ya Mungu]</span>; ni kipawa cha Mungu <span class='amp'>[Theou to dōron — mchango wa bure wa Mungu]</span>;"},
+{v:9,t:"Si kwa matendo <span class='amp'>[ouk ex ergōn — si kwa juhudi zako, matendo mazuri, dini, au utii]</span>; ili mtu awaye yote asije akajisifu <span class='amp'>[hina mē tis kauchēsētai — ili hakuna anayeweza kusema alijifanyia wokovu wake — Mungu peke yake anastahili utukufu]</span>."},
+{v:10,t:"Kwa maana tu ndio kazi yake <span class='amp'>[autou gar esmen poiēma — sisi ni kazi ya sanaa ya Mungu, poiēma — neno la Kiingereza poem linatoka hapa]</span>, tuliumbwa katika Kristo Yesu <span class='amp'>[ktisthentes en Christō Iēsou — tuliumbwa upya, ni uumbaji mpya]</span>, tupate kutenda matendo mema <span class='amp'>[epi ergois agathois — matunda ya wokovu, si sababu ya wokovu]</span>, ambayo Mungu aliwaandalia tangu zamani <span class='amp'>[hois proētoimasen ho Theos — aliyapanga kabla ya uumbaji wa ulimwengu]</span>."}
+],
+"EPH-6":[
+{v:10,t:"Hatimaye <span class='amp'>[tou loipou — zaidi ya hayo, mwisho wa mambo]</span>, jisimamishe katika nguvu za Bwana <span class='amp'>[endynamousthe en Kyriō — pata nguvu katika Bwana, si nguvu zako mwenyewe]</span>, na katika uwezo wa nguvu zake <span class='amp'>[kai en tō kratei tēs ischyos autou — nguvu yake kuu kabisa]</span>."},
+{v:11,t:"Vaeni silaha zote za Mungu <span class='amp'>[endysasthe tēn panoplian tou Theou — silaha kamili, nzima, bila kubakiza chochote]</span>, mpate kuweza kusimama imara <span class='amp'>[pros to dynasthai hymas stēnai — ili muweze kusimama, si kukimbia]</span> dhidi ya hila za ibilisi <span class='amp'>[pros tas methodias tou diabolou — mbinu zake za hila, mikakati iliyopangwa]</span>."},
+{v:12,t:"Kwa sababu hatupiganani na damu na nyama <span class='amp'>[pros haima kai sarka — si vita vya kimwili tu]</span>; bali tupiganana na falme <span class='amp'>[pros tas archas — dhidi ya utawala wa kiroho]</span>, na mamlaka <span class='amp'>[pros tas exousias — mamlaka ya giza]</span>, na majeshi ya ulimwengu wa giza hili <span class='amp'>[pros tous kosmokratoras tou skotous toutou — watawala wa giza la ulimwengu]</span>, na majeshi ya roho waovu katika ulimwengu wa roho <span class='amp'>[pros ta pneumatika tēs ponērias en tois epouraniois — nguvu za kiroho za uovu]</span>."},
+{v:17,t:"Na upokee chapeo ya wokovu <span class='amp'>[kai tēn perikephalaian tou sōtēriou — kofia inayolinda akili yako kwa ukweli wa wokovu]</span>, na upanga wa Roho <span class='amp'>[kai tēn machairan tou pneumatos — silaha pekee ya mashambulizi katika orodha hii]</span>, ambao ndio neno la Mungu <span class='amp'>[ho estin rēma Theou — rēma — neno maalum, mahususi, sahihi kwa wakati huu]</span>;"},
+{v:18,t:"Mkisali kwa sala na maombi <span class='amp'>[dia pasēs proseuches kai deēseōs — aina zote za sala, kila wakati]</span> kila wakati katika Roho <span class='amp'>[en pneumati — kwa nguvu ya Roho Mtakatifu, si kwa nguvu yako]</span>, na kukesha <span class='amp'>[kai eis auto agrypnountes — mkiwa macho, makini, si usingizi wa kiroho]</span> kwa hilo hilo <span class='amp'>[kwa sala hii ya vita vya kiroho]</span> kwa uvumilivu wote <span class='amp'>[en pasē proskarterēsei — kwa uvumilivu usiochoka]</span>."}
+],
+"PHP-4":[
+{v:4,t:"Furahini katika Bwana daima <span class='amp'>[chairete en Kyriō pantote — furaha katika Bwana, si katika hali nzuri tu bali daima]</span>; tena nasema, Furahini <span class='amp'>[palin erō chairete — Paulo anarudia — furaha ni amri, si hisia inayokuja yenyewe]</span>."},
+{v:6,t:"Msijishughulishe na neno lolote <span class='amp'>[mēden merimnate — msiwe na wasiwasi wowote, msiwe na fadhaa — amri kali]</span>; bali katika kila jambo <span class='amp'>[en panti — kila hali, ndogo au kubwa]</span>, kwa sala na maombi <span class='amp'>[tē proseuche kai tē deēsei — sala ya jumla na maombi mahususi]</span>, pamoja na kushukuru <span class='amp'>[meta eucharistias — kushukuru ni sehemu ya sala, si ziada]</span>, haja zenu na zijulikane na Mungu <span class='amp'>[ta aitēmata hymōn gnōrizesthō pros ton Theon — ziwasilishwe, zimfikishie Mungu]</span>."},
+{v:7,t:"Na amani ya Mungu <span class='amp'>[hē eirēnē tou Theou — amani yake ya kweli, si ya ulimwengu]</span>, ipitayo akili yote <span class='amp'>[hē hyperechousa panta noun — inayopita ufahamu wote wa binadamu]</span>, itavilinda <span class='amp'>[phrourēsei — italinda kama askari, italinda kwa nguvu]</span> mioyo yenu na nia zenu <span class='amp'>[tas kardias hymōn kai ta noēmata — mioyo na akili zenu zote]</span> katika Kristo Yesu."},
+{v:8,t:"Hatimaye, ndugu zangu, yaliyokuwa ya kweli <span class='amp'>[hosa estin alēthē — mambo ya kweli, ya uhakika]</span>, yaliyokuwa ya uadilifu <span class='amp'>[hosa semna — yanayostahili heshima]</span>, yaliyokuwa ya haki <span class='amp'>[hosa dikaia — yanayolingana na haki ya Mungu]</span>, yaliyokuwa safi <span class='amp'>[hosa hagna — yaliyotakaswa, yasiyona dhambi]</span>, yaliyokuwa ya kupendeza <span class='amp'>[hosa prosphilē — yanayovutia moyo]</span>, yaliyokuwa ya sifa njema <span class='amp'>[hosa euphēma — yanayosifiwa na wengine]</span>; ukiwapo wema wowote na sifa yoyote <span class='amp'>[ei tis aretē kai ei tis epainos — kama kuna chochote kizuri]</span>, fikiri juu ya mambo hayo <span class='amp'>[tauta logizesthe — waza juu ya hayo — akili inafuata unachofikiria]</span>."},
+{v:13,t:"Naweza kufanya <span class='amp'>[panta ischyō — ninaweza kila kitu]</span> mambo yote <span class='amp'>[panta — yote bila ubaguzi]</span> katika yeye <span class='amp'>[en tō endynamounti me — ndani yake anayenipa nguvu — chanzo cha nguvu ni Yesu]</span> anitiaye nguvu <span class='amp'>[Christō — Kristo ndiye chanzo cha nguvu zote]</span>."}
+],
+"REV-1":[
+{v:1,t:"Ufunuo <span class='amp'>[apokalypsis — kufunua, kuonyesha — maneno ya Kigiriki ambayo jina la kitabu linatoka]</span> wa Yesu Kristo <span class='amp'>[ufunuo kutoka kwa Yesu na kuhusu Yesu — ni wake, anatoa yeye mwenyewe]</span>, ambao Mungu alimpa <span class='amp'>[Baba alimpa Mwana — mpango wa Utatu]</span>, ili awaonyeshe watumwa wake <span class='amp'>[doulois autou — watumwa wake wa imani, wanaomhudumia kwa upendo]</span> mambo ambayo lazima yatukue upesi <span class='amp'>[ha dei genesthai en tachei — mambo ya unabii yanayokuja haraka]</span>; akautuma na kuudhihirisha kwa njia ya malaika wake <span class='amp'>[aposteila dia tou angelou autou — kupitia malaika wake wa ujumbe]</span> kwa mtumwa wake Yohana;"},
+{v:8,t:"Mimi ni Alfa na Omega <span class='amp'>[egō eimi to Alpha kai to Omega — herufi ya kwanza na ya mwisho ya alfabeti ya Kigiriki — mwanzo na mwisho wa kila kitu]</span>, asema Bwana Mungu <span class='amp'>[legei Kyrios ho Theos — anasema Mungu wa mamlaka yote]</span>, aliyeko na aliyekuwako na atakayekuja <span class='amp'>[ho ōn kai ho ēn kai ho erchomenos — wakati wote wa Mungu — wa sasa, wa zamani, na wa baadaye]</span>, Mwenyezi <span class='amp'>[ho Pantokratōr — mwenye nguvu zote, Pantocrator — jina kuu la Mungu]</span>.","rl":true}
+],
+"REV-21":[
+{v:1,t:"Kisha nikaona mbingu mpya na nchi mpya <span class='amp'>[kainos — mpya katika ubora na asili, si mpya tu katika wakati — uumbaji wa awali utaboreshwa]</span>; kwa maana mbingu ya kwanza na nchi ya kwanza zimepita <span class='amp'>[parēlthan — zimekwisha kupita, ni ukweli wa unabii uliokamilika]</span>; wala bahari haikuwapo tena <span class='amp'>[bahari inawakilisha msongo, machafuko, na mauti — haitakuwepo tena]</span>."},
+{v:3,t:"Nikasikia sauti kuu kutoka katika kiti cha enzi ikisema <span class='amp'>[phōnē megalē — sauti ya nguvu, ya hadhi — Mungu mwenyewe anazungumza]</span>, Tazama, maskani ya Mungu i pamoja na wanadamu <span class='amp'>[hē skēnē tou Theou meta tōn anthrōpōn — hema lake, makao yake — Mungu ataishi pamoja nasi milele]</span>, naye atakaa pamoja nao, nao watakuwa watu wake, na Mungu mwenyewe atakuwa pamoja nao, <span class='amp'>[utimilifu wa ahadi ya Agano la kale — nitakuwa Mungu wao nao watakuwa watu wangu]</span>","rl":true},
+{v:4,t:"Naye atafuta <span class='amp'>[exaleipsei — atafuta kabisa, kama kufuta maandishi, hatabaki kumbukumbu]</span> kila chozi <span class='amp'>[pan dakryon — kila chozi moja — upole wa Mungu mkubwa]</span> machoni pao <span class='amp'>[ek tōn ophthalmōn autōn — kutoka macho yao mwenyewe, moja kwa moja]</span>; wala mauti haitakuwapo tena <span class='amp'>[thanatos ouk estai eti — adui wa mwisho ameshindwa kabisa]</span>; wala maombolezo, wala kilio, wala maumivu, hayatakuwapo tena <span class='amp'>[oute penthos oute kraugē oute ponos — orodha ya mwisho ya mateso yote ya ulimwengu huu]</span>; kwa sababu mambo ya kwanza yamekwisha kupita <span class='amp'>[hoti ta prōta apēlthan — wakati mpya umefika, mpya kabisa]</span>.","rl":true},
+{v:5,t:"Naye aliyeketi katika kiti cha enzi akasema <span class='amp'>[Mungu mwenyewe anazungumza moja kwa moja — ni nadra katika Ufunuo]</span>, Tazama, nafanya vitu vyote upya <span class='amp'>[idou kaina poiō panta — tazama, ninafanya upya — ni wakati wa sasa, anaanza sasa hivi]</span>. Akaniambia, Andika <span class='amp'>[graphon — andika, hifadhi, usisahau]</span>; kwa sababu maneno haya ni ya amini na ya kweli <span class='amp'>[hoti houtoi hoi logoi pistoi kai alēthinoi eisin — hakuna shaka, yamhakikisha mwandishi na wasomaji wote]</span>.","rl":true}
+],
+"REV-22":[
+{v:12,t:"Tazama, naja upesi <span class='amp'>[idou erchomai tachy — angalia, nakuja haraka — karibu ya Kristo inasisitizwa]</span>; na thawabu yangu iko pamoja nami <span class='amp'>[kai ho misthos mou met' emou — malipo yake, si adhabu tu bali thawabu, yanafuatana naye]</span>, kumlipa kila mtu kama kazi zake zilivyo <span class='amp'>[apodounai hekastō hōs to ergon estin autou — haki kamili ya Mungu]</span>.","rl":true},
+{v:13,t:"Mimi ni Alfa na Omega <span class='amp'>[egō to Alpha kai to Omega — mwanzo na mwisho wa kila kitu]</span>, wa kwanza na wa mwisho <span class='amp'>[ho prōtos kai ho eschatos — alikuwepo kabla ya kila kitu na atakuwepo baada ya kila kitu]</span>, mwanzo na mwisho <span class='amp'>[hē archē kai to telos — chanzo na kusudi la kila kitu]</span>.","rl":true},
+{v:20,t:"Yeye ashuhudiaye mambo haya anasema <span class='amp'>[ho martyrōn tauta legei — shahidi wa kweli anasema — Yesu mwenyewe]</span>, Naam, naja upesi <span class='amp'>[nai erchomai tachy — ndiyo, nakuja haraka — uthibitisho wa mwisho]</span>. Amin; nja, Bwana Yesu <span class='amp'>[amēn erchou Kyrie Iēsou — sala fupi zaidi na nzuri zaidi ya Agano Jipya — Maranatha]</span>.","rl":true},
+{v:21,t:"Neema ya Bwana Yesu iwe pamoja na watakatifu wote <span class='amp'>[hē charis tou Kyriou Iēsou meta pantōn — mwisho wa Biblia nzima — neema, si hukumu — Mungu wa neema ana neno la mwisho]</span>. Amina <span class='amp'>[neno la Kiebrania lenye maana: ni kweli, ni hakika — mwisho wa Biblia]</span>."}
+]
+};
+
+
+// ════════════════════════════════════════════════
+// FETCH VERSES — offline kwanza, kisha API
+// ════════════════════════════════════════════════
+async function fetchVerses(bookId, chapter) {
+  const key = `${bookId}-${chapter}`;
+  if (S.verseCache[key]) return S.verseCache[key];
+
+  // Angalia data ya offline kwanza — inafanya kazi bila internet!
+  if (OFFLINE_VERSES[key]) {
+    S.verseCache[key] = OFFLINE_VERSES[key];
+    return OFFLINE_VERSES[key];
+  }
+
+  try {
+    // Try getbible.net first (has Swahili SUV)
+    const r = await fetch(`https://getbible.net/v2/swahili/${bookId.toLowerCase()}/${chapter}.json`);
+    if (r.ok) {
+      const data = await r.json();
+      // getbible returns {chapter: {1: {verse:1, text:"..."}, ...}}
+      const verses = Object.values(data).map(v => ({v: v.verse, t: v.text.trim()}));
+      S.verseCache[key] = verses;
+      return verses;
+    }
+  } catch(e) {}
+
+  try {
+    // Fallback: bible-api.com with swahili
+    const r2 = await fetch(`https://bible-api.com/${bookId}+${chapter}?translation=asv`);
+    if (r2.ok) {
+      const data = await r2.json();
+      const verses = data.verses.map(v => ({v: v.verse, t: v.text.trim()}));
+      S.verseCache[key] = verses;
+      return verses;
+    }
+  } catch(e) {}
+
+  return null;
+}
+
+// ════════════════════════════════════════════════
+// LOAD OFFLINE BOOK (fallback button)
+// ════════════════════════════════════════════════
+function loadOfflineBook() {
+  S.book = BOOKS.find(b => b.id === "JHN");
+  S.chapter = 1;
+  switchTab("reader");
+  renderReaderShell();
+  loadAndRenderVerses();
+setTimeout(initSmoke, 500);
+}
+
+// ════════════════════════════════════════════════
+// SELECT CHAPTER & RENDER
+// ════════════════════════════════════════════════
+async function selectChapter(ch) {
+  S.chapter = ch;
+  switchTab("reader");
+  renderReaderShell();
+  await loadAndRenderVerses();
+}
+
+function renderReaderShell() {
+  const b = S.book;
+  const ch = S.chapter;
+  document.getElementById("readerTitle").textContent = `${b.sw} ${ch}`;
+  document.getElementById("readerSub").textContent = b.t === "OT" ? "Agano la Kale" : "Agano Jipya";
+  document.getElementById("versesWrap").innerHTML = `
+    <div class="loading-state">
+      <div class="spinner"></div>
+      Inapakua mistari ya ${b.sw} ${ch}...
+    </div>`;
+}
+
+async function loadAndRenderVerses() {
+  const b = S.book;
+  const ch = S.chapter;
+  const verses = await fetchVerses(b.id, ch);
+
+  if (!verses) {
+    document.getElementById("versesWrap").innerHTML = `
+      <div class="empty-state">
+        <span class="ei">📶</span>
+        Kitabu hiki kinahitaji mtandao.<br>
+        <small style="font-size:0.82rem;margin-top:10px;display:block;line-height:1.6;color:var(--ink-soft)">
+          📖 <strong>Vitabu vya offline (havihitaji mtandao):</strong><br>
+          Yohana • Warumi • Waefeso • Wafilipi • Ufunuo
+        </small>
+        <button onclick="loadOfflineBook()" style="margin-top:14px;padding:8px 20px;background:var(--gold-dim);border:none;border-radius:6px;color:var(--parchment);cursor:pointer;font-family:'Crimson Pro',serif;font-size:0.95rem">📖 Nenda Yohana 1</button>
+        <button onclick="loadAndRenderVerses()" style="margin-top:8px;padding:6px 14px;background:none;border:1px solid var(--gold-dim);border-radius:6px;color:var(--ink-soft);cursor:pointer;font-family:'Crimson Pro',serif;font-size:0.85rem;display:block;margin-left:auto;margin-right:auto">🔄 Jaribu na Mtandao</button>
+      </div>`;
+    return;
+  }
+
+  const key = `${b.id}-${ch}`;
+  let html = `<div class="ch-heading">
+    <h2>${b.sw} ${ch}</h2>
+    <div class="ornament"><div class="orn-line"></div><span style="color:var(--gold);font-size:0.8rem">✦</span><div class="orn-line"></div></div>
+  </div>`;
+
+  verses.forEach(verse => {
+    const vkey = `${key}-${verse.v}`;
+    const hlClass = S.highlights[vkey] || "";
+    const bmClass = S.bookmarks.some(bm => bm.key === vkey) ? "bookmarked" : "";
+    html += `<div class="verse-row ${hlClass} ${bmClass}" id="vr-${verse.v}" onclick="selectVerse(this,'${vkey}',${verse.v})">
+      <span class="vtext"><sup class="vnum">${verse.v}</sup>${verse.t}</span>
+      <div class="amp-block" id="amp-${vkey}"></div>
+      <div class="v-actions">
+        <button class="act-btn amp-btn" onclick="loadAmp(event,'${vkey}',${verse.v})">✨ Amplified</button>
+        <button class="act-btn" style="border-color:#C8A800" onclick="setHL(event,'${vkey}','hl-yellow')">🟡</button>
+        <button class="act-btn" style="border-color:#3282DC" onclick="setHL(event,'${vkey}','hl-blue')">🔵</button>
+        <button class="act-btn" style="border-color:#DC3C64" onclick="setHL(event,'${vkey}','hl-pink')">🩷</button>
+        <button class="act-btn" onclick="clearHL(event,'${vkey}')">✖</button>
+        <button class="act-btn" onclick="toggleBM(event,'${vkey}',${verse.v})">🔖</button>
+      </div>
+    </div>`;
+  });
+
+  const wrap = document.getElementById("versesWrap");
+  wrap.innerHTML = html;
+  wrap.className = `verses-wrap fs-${S.fontSize}${S.showAmp ? "" : " hide-amp"}`;
+}
+
+// ════════════════════════════════════════════════
+// AI AMPLIFIED — Claude API
+// ════════════════════════════════════════════════
+async function loadAmp(e, vkey, vNum) {
+  e.stopPropagation();
+  const block = document.getElementById("amp-"+vkey);
+  if (!block) return;
+
+  // Already loaded
+  if (S.ampCache[vkey]) {
+    block.innerHTML = S.ampCache[vkey];
+    block.classList.add("visible");
+    return;
+  }
+
+  // Get verse text
+  const row = document.getElementById("vr-"+vNum);
+  const verseText = row?.querySelector(".vtext")?.textContent || "";
+  const [bookId, ch] = vkey.split("-");
+  const book = BOOKS.find(b => b.id === bookId);
+  const ref = `${book?.sw || bookId} ${ch}:${vNum}`;
+
+  block.innerHTML = "Inaandika maelezo ya Amplified...";
+  block.classList.add("visible", "loading");
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: `Wewe ni mtaalamu wa Biblia anayeandika maelezo ya "Amplified style" kwa Kiswahili. 
+Kwa kila mstari uliopewa, andika maelezo mafupi ya maneno muhimu ndani ya [mabano] kama Amplified Bible inavyofanya.
+Anza moja kwa moja na mstari wenye maelezo — usiseme "Hapa kuna" au "Maelezo ni". 
+Tumia maana za Kigiriki/Kiebrania. Jibu kwa Kiswahili tu. Fanya maelezo yafupi lakini ya kina.`,
+        messages: [{
+          role: "user",
+          content: `Andika mstari huu kwa Amplified style ya Kiswahili:\n\n${ref}: "${verseText}"`
+        }]
+      })
+    });
+
+    const data = await response.json();
+    const text = data.content?.[0]?.text || "Imeshindwa kupata maelezo.";
+    const formatted = text
+      .replace(/\[([^\]]+)\]/g, `<span class="amp">[$1]</span>`);
+
+    S.ampCache[vkey] = formatted;
+    block.innerHTML = formatted;
+    block.classList.remove("loading");
+
+  } catch(err) {
+    block.innerHTML = "⚠️ Huna mtandao — maelezo ya Amplified yanahitaji internet.";
+    block.classList.remove("loading");
+  }
+}
+
+// ════════════════════════════════════════════════
+// VERSE ACTIONS
+// ════════════════════════════════════════════════
+function selectVerse(el, vkey, vNum) {
+  document.querySelectorAll(".verse-row.selected").forEach(r => { if(r!==el) r.classList.remove("selected"); });
+  el.classList.toggle("selected");
+}
+
+function setHL(e, vkey, cls) {
+  e.stopPropagation();
+  S.highlights[vkey] = cls;
+  localStorage.setItem("sab2_hl", JSON.stringify(S.highlights));
+  const el = document.getElementById("vr-"+vkey.split("-")[2]);
+  if (el) { el.className = el.className.replace(/hl-\w+/g,"").trim(); el.classList.add(cls); }
+  toast("Rangi imewekwa ✓");
+}
+
+function clearHL(e, vkey) {
+  e.stopPropagation();
+  delete S.highlights[vkey];
+  localStorage.setItem("sab2_hl", JSON.stringify(S.highlights));
+  const el = document.getElementById("vr-"+vkey.split("-")[2]);
+  if (el) el.className = el.className.replace(/hl-\w+/g,"").trim();
+  toast("Rangi imeondolewa");
+}
+
+function toggleBM(e, vkey, vNum) {
+  e.stopPropagation();
+  const idx = S.bookmarks.findIndex(bm => bm.key === vkey);
+  if (idx >= 0) {
+    S.bookmarks.splice(idx,1);
+    toast("Alama imeondolewa");
+  } else {
+    const [bookId,ch] = vkey.split("-");
+    const book = BOOKS.find(b=>b.id===bookId);
+    const row = document.getElementById("vr-"+vNum);
+    const txt = row?.querySelector(".vtext")?.textContent || "";
+    S.bookmarks.push({ key:vkey, ref:`${book?.sw||bookId} ${ch}:${vNum}`, text:txt });
+    toast("Alama imewekwa 🔖");
+  }
+  localStorage.setItem("sab2_bm", JSON.stringify(S.bookmarks));
+  // Update bookmark icon
+  const row = document.getElementById("vr-"+vNum);
+  if (row) row.classList.toggle("bookmarked", idx < 0);
+  renderBookmarks();
+}
+
+// ════════════════════════════════════════════════
+// NAVIGATE CHAPTERS
+// ════════════════════════════════════════════════
+async function navigate(dir) {
+  const newCh = S.chapter + dir;
+  if (newCh < 1 || newCh > S.book.ch) { toast(dir<0 ? "Sura ya kwanza" : "Sura ya mwisho"); return; }
+  S.chapter = newCh;
+  renderReaderShell();
+  document.getElementById("scrollArea").scrollTop = 0;
+  await loadAndRenderVerses();
+}
+
+// ════════════════════════════════════════════════
+// FONT SIZE & AMP TOGGLE
+// ════════════════════════════════════════════════
+function setFont(size, btn) {
+  S.fontSize = size;
+  document.querySelectorAll(".font-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  const wrap = document.getElementById("versesWrap");
+  if (wrap) wrap.className = `verses-wrap fs-${size}${S.showAmp ? "" : " hide-amp"}`;
+}
+
+function toggleAmp() {
+  S.showAmp = !S.showAmp;
+  const btn = document.getElementById("ampToggle");
+  btn.classList.toggle("on", S.showAmp);
+  btn.textContent = `Amp ${S.showAmp ? "✓" : "✗"}`;
+  const wrap = document.getElementById("versesWrap");
+  if (wrap) wrap.classList.toggle("hide-amp", !S.showAmp);
+}
+
+// ════════════════════════════════════════════════
+// SEARCH — searches cached verses only
+// ════════════════════════════════════════════════
+function handleSearch(q) {
+  q = (q||"").trim().toLowerCase();
+  const box = document.getElementById("searchResults");
+  if (q.length < 2) {
+    box.innerHTML = `<div class="empty-state"><span class="ei">🔍</span>Andika neno kutafuta katika Biblia nzima</div>`;
+    return;
+  }
+
+  const results = [];
+  Object.entries(S.verseCache).forEach(([key, verses]) => {
+    const [bookId, ch] = key.split("-");
+    const book = BOOKS.find(b => b.id === bookId);
+    verses.forEach(v => {
+      if (v.t.toLowerCase().includes(q)) {
+        results.push({ ref:`${book?.sw||bookId} ${ch}:${v.v}`, text:v.t, bookId, ch:parseInt(ch), vNum:v.v });
+      }
+    });
+  });
+
+  if (!results.length) {
+    box.innerHTML = `<div class="empty-state"><span class="ei">😔</span>Hakuna matokeo kwa "<strong>${q}</strong>"<br><small style="font-size:0.8rem;margin-top:8px;display:block">Soma vitabu zaidi ili data ipatikane</small></div>`;
+    return;
+  }
+
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")})`, "gi");
+  box.innerHTML = `<div class="section-label">Matokeo: ${results.length}</div>` +
+    results.map(r => `<div class="s-result" onclick="goToVerse('${r.bookId}',${r.ch},${r.vNum})">
+      <div class="s-ref">📍 ${r.ref}</div>
+      <div class="s-text">${r.text.replace(re,"<mark>$1</mark>").substring(0,160)}…</div>
+    </div>`).join("");
+}
+
+async function goToVerse(bookId, ch, vNum) {
+  S.book = BOOKS.find(b => b.id === bookId);
+  S.chapter = ch;
+  switchTab("reader");
+  renderReaderShell();
+  await loadAndRenderVerses();
+  setTimeout(() => {
+    const el = document.getElementById("vr-"+vNum);
+    if (el) el.scrollIntoView({behavior:"smooth", block:"center"});
+  }, 400);
+}
+
+// ════════════════════════════════════════════════
+// BOOKMARKS
+// ════════════════════════════════════════════════
+function renderBookmarks() {
+  const list = document.getElementById("bookmarksList");
+  if (!S.bookmarks.length) {
+    list.innerHTML = `<div class="empty-state"><span class="ei">🔖</span>Bado haujaweka alama.<br><small style="font-size:0.8rem;color:#999;margin-top:8px;display:block">Gusa mstari → 🔖 Weka Alama</small></div>`;
+    return;
+  }
+  list.innerHTML = S.bookmarks.map(bm => {
+    const [bookId,ch,v] = bm.key.split("-");
+    return `<div class="bm-item" onclick="goToVerse('${bookId}',${ch},${v})">
+      <div class="bm-ref">📖 ${bm.ref}</div>
+      <div class="bm-text">${bm.text.substring(0,130)}…</div>
+    </div>`;
+  }).join("");
+}
+
+// ════════════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════════════
+let _tt;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(_tt); _tt = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+
+// ════════════════════════════════════════════════
+// OFFLINE DETECTION
+// ════════════════════════════════════════════════
+function checkOnline() {
+  document.getElementById("offlineBadge").classList.toggle("visible", !navigator.onLine);
+}
+window.addEventListener("online", checkOnline);
+window.addEventListener("offline", checkOnline);
+checkOnline();
+
+// ════════════════════════════════════════════════
+// PROFILE PHOTO
+// ════════════════════════════════════════════════
+function handlePhoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const photo = document.getElementById("authorPhoto");
+    const initials = document.getElementById("authorInitials");
+    photo.src = e.target.result;
+    photo.style.display = "block";
+    initials.style.display = "none";
+    localStorage.setItem("sab2_photo", e.target.result);
+    toast("Picha imewekwa ✓");
+  };
+  reader.readAsDataURL(file);
+}
+
+// Pakia picha iliyohifadhiwa awali
+const _savedPhoto = localStorage.getItem("sab2_photo");
+if (_savedPhoto) {
+  // Header avatar
+  const _p = document.getElementById("authorPhoto");
+  const _i = document.getElementById("authorInitials");
+  if (_p && _i) { _p.src = _savedPhoto; _p.style.display = "block"; _i.style.display = "none"; }
+  // Splash photo
+  const _sp = document.getElementById("splashPhoto");
+  const _si = document.getElementById("splashInitials");
+  if (_sp && _si) {
+    const img = document.createElement("img");
+    img.src = _savedPhoto;
+    _si.style.display = "none";
+    _sp.appendChild(img);
+  }
+}
+
+// Funga splash screen baada ya sekunde 3.8
+setTimeout(() => {
+  const splash = document.getElementById("splashScreen");
+  if (splash) splash.style.display = "none";
+}, 3800);
+
+// ════════════════════════════════════════════════
+// SMOKE EFFECT — moshi unaotoka kwa jina la Luther Nko
+// ════════════════════════════════════════════════
+function initSmoke() {
+  const canvas = document.getElementById('smokeCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const particles = [];
+
+  function Particle() {
+    this.reset = function() {
+      this.x = W * 0.3 + Math.random() * W * 0.4;
+      this.y = H;
+      this.vx = (Math.random() - 0.5) * 0.6;
+      this.vy = -(0.5 + Math.random() * 0.8);
+      this.alpha = 0.6 + Math.random() * 0.3;
+      this.size = 2 + Math.random() * 3;
+      this.life = 0;
+      this.maxLife = 40 + Math.random() * 30;
+    };
+    this.reset();
+  }
+
+  for (let i = 0; i < 18; i++) {
+    const p = new Particle();
+    p.life = Math.random() * p.maxLife;
+    particles.push(p);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.life++;
+      if (p.life >= p.maxLife) p.reset();
+      p.x += p.vx;
+      p.y += p.vy;
+      p.size += 0.04;
+      const progress = p.life / p.maxLife;
+      const alpha = p.alpha * (1 - progress);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════
+renderBooks();
+renderBookmarks();
+
+// Anza na Yohana 1 — ina data ya offline
+S.book = BOOKS.find(b => b.id === "JHN");
+S.chapter = 1;
+switchTab("reader");
+renderReaderShell();
+loadAndRenderVerses();
+</script>
+</body>
+</html>
